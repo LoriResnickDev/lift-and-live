@@ -1,0 +1,39 @@
+:root {
+  /* Brand */
+  --color-brand-primary: var(--purple-800);
+
+  /* Actions */
+  --color-action-primary: var(--purple-800);
+  --color-action-primary-hover: var(--purple-700);
+
+  --color-action-secondary: var(--purple-100);
+  --color-action-secondary-hover: var(--purple-200);
+
+  /* Navigation */
+  --color-nav-active: var(--purple-800);
+  --color-nav-active-hover: var(--purple-700);
+  --color-nav-hover: var(--purple-100);
+  --color-nav-text-active: var(--neutral-0);
+
+  /* Text */
+  --color-text-primary: var(--neutral-900);
+  --color-text-secondary: var(--neutral-700);
+  --color-text-muted: var(--neutral-500);
+
+  --color-text-on-primary: var(--neutral-0);
+  --color-text-on-secondary: var(--purple-800);
+
+  /* Borders */
+  --color-border-light: var(--neutral-100);
+  --color-border-medium: var(--neutral-300);
+
+  /* Backgrounds */
+  --color-background-page: var(--neutral-0);
+  --color-background-card: var(--neutral-0);
+  --color-background-subtle: var(--neutral-50);
+
+  /* Interaction states */
+  --color-focus-ring: var(--purple-700);
+  --color-disabled-background: var(--neutral-300);
+  --color-disabled-text: var(--neutral-700);
+}

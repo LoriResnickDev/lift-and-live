@@ -1,0 +1,16 @@
+:root {
+  /* Purple */
+  --purple-100: #e6dbf6;
+  --purple-200: #d6c7f0;
+  --purple-700: #513389;
+  --purple-800: #361c5f;
+
+  /* Neutral */
+  --neutral-0: #ffffff;
+  --neutral-50: #f7f7f7;
+  --neutral-100: #eeeeee;
+  --neutral-300: #cccccc;
+  --neutral-500: #777777;
+  --neutral-700: #444444;
+  --neutral-900: #222222;
+}

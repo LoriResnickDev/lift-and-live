@@ -49,17 +49,17 @@
 }
 
 .navTab:hover {
-  background: var(--color-purple-light);
+  background: var(--color-nav-hover);
 }
 
 .navTabActive {
-  background: var(--color-purple-primary);
-  color: white;
+  background: var(--color-nav-active);
+  color: var(--color-nav-text-active);
 }
 
 .navTabActive:hover {
-  background: var(--color-purple-primary-hover);
-  color: white;
+  background: var(--color-nav-active-hover);
+  color: var(--color-nav-text-active);
 }
 
 .appMain {

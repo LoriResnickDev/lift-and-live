@@ -1,27 +1,8 @@
-:root {
-  /* Brand colors */
-  --color-purple-primary: #361c5f;
-  --color-purple-primary-hover: #513389;
-  --color-purple-light: #e6dbf6;
-  --color-purple-secondary: #e6dbf6;
-  --color-purple-secondary-hover: #d6c7f0;
-
-  /* Neutral colors */
-  --color-text-primary: #222;
-  --color-text-secondary: #444;
-  --color-text-muted: #777;
-
-  --color-border-light: #eee;
-  --color-border-medium: #ccc;
-
-  --color-background-page: #ffffff;
-  --color-background-card: #ffffff;
-  --color-background-subtle: #f7f7f7;
-}
+@import "./design-system/tokens/index.css";
 
 .buttonPrimary {
-  background: var(--color-purple-primary);
-  color: white;
+  background: var(--color-action-primary);
+  color: var(--color-text-on-primary);
 
   border: none;
   border-radius: 8px;
@@ -40,7 +21,7 @@
 }
 
 .buttonPrimary:hover {
-  background: var(--color-purple-primary-hover);
+  background: var(--color-action-primary-hover);
 }
 
 .buttonPrimary:active {
@@ -49,15 +30,15 @@
 }
 
 .buttonPrimary:disabled {
-  background: #ccc;
+  background: var(--color-disabled-background);
   cursor: default;
 }
 
 .buttonSecondary {
-  background: var(--color-purple-secondary);
-  color: var(--color-purple-primary);
+  background: var(--color-action-secondary);
+  color: var(--color-text-on-secondary);
 
-  border: 1px solid var(--color-purple-secondary);
+  border: 1px solid var(--color-action-secondary);
   border-radius: 6px;
 
   padding: 3px 10px;
@@ -71,6 +52,6 @@
 }
 
 .buttonSecondary:hover {
-  background: var(--color-purple-secondary-hover);
-  border-color: var(--color-purple-secondary-hover);
+  background: var(--color-action-secondary-hover);
+  border-color: var(--color-action-secondary-hover);
 }
