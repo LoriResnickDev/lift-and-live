@@ -1,37 +1,12 @@
 import { useState } from "react";
 import preview from "../../../.storybook/preview";
-import styles from "./Colors.stories.module.css";
-import primitives from "./primitives.css?raw";
-import semantic from "./semantic.css?raw";
-
-type ColorGroup = {
-  name: string;
-  tokens: { name: string; declaration: string }[];
-};
-
-function readColorGroups(css: string, isColor: (name: string) => boolean) {
-  const groups: ColorGroup[] = [];
-  let current: ColorGroup | undefined;
-
-  // These token files use one :root block with a standalone comment before each group.
-  // Declarations end in semicolons, and section comments should stay above their declarations.
-  for (const match of css.matchAll(/\/\*\s*([^*]+?)\s*\*\/|(--[\w-]+)\s*:\s*([^;{}]*);/g)) {
-    const [, heading, name, declaration] = match;
-    if (heading) {
-      current = { name: heading, tokens: [] };
-      groups.push(current);
-    } else if (isColor(name)) {
-      if (!current) throw new Error(`Color token ${name} is missing a section comment.`);
-      current.tokens.push({ name, declaration: declaration.trim() });
-    }
-  }
-
-  return groups.filter((group) => group.tokens.length > 0);
-}
+import swatchStyles from "./Colors.stories.module.css";
+import styles from "./TokenStories.module.css";
+import { getTokenGroups } from "./tokenStoryData";
 
 // Primitive color names use palette prefixes. Semantic color names share the --color- prefix.
-const primitiveGroups = readColorGroups(primitives, (name) => /^--(?:purple|neutral)-/.test(name));
-const semanticGroups = readColorGroups(semantic, (name) => name.startsWith("--color-"));
+const primitiveGroups = getTokenGroups("primitive", (name) => /^--(?:purple|neutral)-/.test(name));
+const semanticGroups = getTokenGroups("semantic", (name) => name.startsWith("--color-"));
 
 function ColorSwatch({ name, primitive }: { name: string; primitive?: string }) {
   const [value, setValue] = useState<string>();
@@ -51,7 +26,7 @@ function ColorSwatch({ name, primitive }: { name: string; primitive?: string }) 
     <li className={styles.card}>
       <div
         aria-hidden="true"
-        className={styles.swatch}
+        className={swatchStyles.swatch}
         ref={readValue}
         style={{ backgroundColor: `var(${name})` }}
       />
