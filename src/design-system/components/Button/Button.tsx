@@ -1,9 +1,9 @@
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
+import baseStyles from "../buttonBase/buttonBase.module.css";
+import type { BaseButtonProps } from "../buttonBase/buttonBase.types";
 import styles from "./Button.module.css";
 
-export type ButtonProps = Omit<ComponentProps<"button">, "children" | "dangerouslySetInnerHTML"> & {
-  variant?: "primary" | "secondary";
-  size?: "small" | "medium" | "large";
+export type ButtonProps = BaseButtonProps & {
   /** Decorative icon before the label. Must be non-interactive and non-focusable. */
   startIcon?: ReactElement;
   /** Decorative icon after the label. Must be non-interactive and non-focusable. */
@@ -58,10 +58,12 @@ export function Button({
           : onClickCapture
       }
       className={[
+        baseStyles.button,
+        baseStyles[variant],
         styles.button,
-        styles[variant],
         styles[size],
         !startIcon && isLoading !== undefined && styles.reserveLoadingSpace,
+        isLoading && baseStyles.loading,
         isLoading && styles.loading,
         className,
       ]

@@ -29,6 +29,11 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
+  /* Dimensions */
+  --dimension-36: 2.25rem;
+  --dimension-44: 2.75rem;
+  --dimension-48: 3rem;
+
   /* Font family */
   --font-family-sans: system-ui, sans-serif;
 

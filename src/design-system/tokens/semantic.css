@@ -44,6 +44,11 @@
   --space-inline-gap: var(--space-2);
   --space-stack-gap: var(--space-3);
 
+  /* Button sizes */
+  --size-button-small: var(--dimension-36);
+  --size-button-medium: var(--dimension-44);
+  --size-button-large: var(--dimension-48);
+
   /* Typography */
   --font-family-body: var(--font-family-sans);
   --font-family-heading: var(--font-family-sans);

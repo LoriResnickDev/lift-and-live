@@ -1,0 +1,50 @@
+.button {
+  --button-radius: var(--radius-control);
+  --button-focus-ring: var(--color-focus-ring);
+  --button-disabled-background: var(--color-disabled-background);
+  --button-disabled-text: var(--color-disabled-text);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid var(--button-border);
+  border-radius: var(--button-radius);
+  background-color: var(--button-background);
+  color: var(--button-text);
+  cursor: pointer;
+}
+
+.primary {
+  --button-background: var(--color-action-primary);
+  --button-background-hover: var(--purple-600);
+  --button-border: transparent;
+  --button-text: var(--color-text-on-primary);
+}
+
+.secondary {
+  --button-background: var(--color-action-secondary);
+  --button-background-hover: var(--purple-300);
+  --button-border: var(--color-text-on-secondary);
+  --button-text: var(--color-text-on-secondary);
+}
+
+.button:enabled:not(.loading):hover {
+  background-color: var(--button-background-hover);
+}
+
+.button:enabled:not(.loading):active {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--button-focus-ring);
+  outline-offset: 2px;
+}
+
+.button:disabled:not(.loading) {
+  border-color: transparent;
+  background-color: var(--button-disabled-background);
+  color: var(--button-disabled-text);
+  cursor: default;
+}
