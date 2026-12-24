@@ -1,0 +1,38 @@
+.button {
+  inline-size: var(--icon-button-size);
+  block-size: var(--icon-button-size);
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.small {
+  --icon-button-size: var(--size-button-small);
+  --icon-button-icon-size: 1.125rem;
+  --icon-button-stroke-width: 2.25;
+}
+
+.medium {
+  --icon-button-size: var(--size-button-medium);
+  --icon-button-icon-size: 1.25rem;
+  --icon-button-stroke-width: 2;
+}
+
+.large {
+  --icon-button-size: var(--size-button-large);
+  --icon-button-icon-size: 1.5rem;
+  --icon-button-stroke-width: 2;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--icon-button-icon-size);
+  block-size: var(--icon-button-icon-size);
+}
+
+.icon > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
