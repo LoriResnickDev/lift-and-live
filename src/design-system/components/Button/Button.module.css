@@ -59,11 +59,50 @@
   --button-font-size: var(--font-size-lg);
 }
 
-.button:enabled:hover {
+.reserveLoadingSpace {
+  --button-spinner-size: 1em;
+  --button-spinner-inset: var(--space-2);
+  --button-spinner-gap: var(--space-1);
+  --button-spinner-stroke: 0.125rem;
+  --button-spinner-duration: 0.8s;
+
+  position: relative;
+  padding-inline: calc(
+    var(--button-spinner-inset) + var(--button-spinner-size) + var(--button-spinner-gap)
+  );
+}
+
+.spinner {
+  position: absolute;
+  inset-inline-start: var(--button-spinner-inset);
+  inset-block: 0;
+  margin-block: auto;
+  box-sizing: border-box;
+  inline-size: var(--button-spinner-size);
+  block-size: var(--button-spinner-size);
+  border: var(--button-spinner-stroke) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin var(--button-spinner-duration) linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.button:enabled:not(.loading):hover {
   background-color: var(--button-background-hover);
 }
 
-.button:enabled:active {
+.button:enabled:not(.loading):active {
   box-shadow: inset 0 0 0 2px currentColor;
 }
 
@@ -72,9 +111,13 @@
   outline-offset: 2px;
 }
 
-.button:disabled {
+.button:disabled:not(.loading) {
   border-color: transparent;
   background-color: var(--button-disabled-background);
   color: var(--button-disabled-text);
   cursor: default;
+}
+
+.button.loading {
+  cursor: progress;
 }
