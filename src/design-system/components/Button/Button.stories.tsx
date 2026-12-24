@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import preview from "../../../../.storybook/preview";
 import { Button, type ButtonProps } from "./Button";
 
@@ -109,4 +109,33 @@ export const LoadingSpaceComparison = meta.story({
       ))}
     </div>
   ),
+});
+
+function LoadingActivationExample(args: ButtonProps) {
+  const [isLoading, setIsLoading] = useState(false);
+  const [activationCount, setActivationCount] = useState(0);
+
+  useEffect(() => {
+    if (!isLoading) return;
+
+    const timer = window.setTimeout(() => setIsLoading(false), 5000);
+    return () => window.clearTimeout(timer);
+  }, [isLoading]);
+
+  function activate() {
+    setActivationCount((count) => count + 1);
+    setIsLoading(true);
+  }
+
+  return (
+    <div style={{ display: "grid", justifyItems: "start", gap: "var(--space-content-gap)" }}>
+      <Button {...args} disabled={false} isLoading={isLoading} onClick={activate} />
+      <output>Activation count: {activationCount}</output>
+    </div>
+  );
+}
+
+export const LoadingActivation = meta.story({
+  parameters: { controls: { exclude: ["isLoading", "disabled"] } },
+  render: (args) => <LoadingActivationExample {...args} />,
 });
