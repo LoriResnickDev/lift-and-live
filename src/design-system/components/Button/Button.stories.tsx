@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowRight, Save } from "lucide-react";
 import preview from "../../../../.storybook/preview";
 import { Button, type ButtonProps } from "./Button";
 
@@ -11,10 +12,18 @@ const meta = preview.meta({
     variant: { control: "radio", options: ["primary", "secondary"] },
     size: { control: "radio", options: ["small", "medium", "large"] },
     disabled: { control: "boolean" },
+    startIcon: {
+      control: false,
+      description: "Decorative, non-focusable icon before the label. Loading replaces it with the spinner.",
+    },
+    endIcon: {
+      control: false,
+      description: "Decorative, non-focusable icon after the label. It stays visible while loading.",
+    },
     isLoading: {
       control: "boolean",
       description:
-        "Omit for the standard layout. False reserves spinner space. True shows the spinner and blocks activation without removing focus.",
+        "Omit for the standard layout. Without a start icon, false reserves spinner space. True shows the spinner and blocks activation without removing focus.",
     },
   },
 });
@@ -138,4 +147,48 @@ function LoadingActivationExample(args: ButtonProps) {
 export const LoadingActivation = meta.story({
   parameters: { controls: { exclude: ["isLoading", "disabled"] } },
   render: (args) => <LoadingActivationExample {...args} />,
+});
+
+export const StartIcon = meta.story({
+  args: { startIcon: <Save /> },
+});
+
+export const EndIcon = meta.story({
+  args: { endIcon: <ArrowRight /> },
+});
+
+export const BothIcons = meta.story({
+  args: { startIcon: <Save />, endIcon: <ArrowRight /> },
+});
+
+export const IconSizes = meta.story({
+  args: { startIcon: <Save />, endIcon: <ArrowRight /> },
+  parameters: { controls: { exclude: ["variant", "size"] } },
+  render: renderSizes,
+});
+
+function LoadingWithIconsExample(args: ButtonProps) {
+  const [isLoading, setIsLoading] = useState(false);
+
+  return (
+    <div style={{ display: "grid", justifyItems: "start", gap: "var(--space-content-gap)" }}>
+      <label>
+        <input
+          type="checkbox"
+          checked={isLoading}
+          onChange={(event) => setIsLoading(event.currentTarget.checked)}
+        />{" "}
+        Loading
+      </label>
+      <Button {...args} isLoading={isLoading} startIcon={<Save />} />
+      <Button {...args} isLoading={isLoading} endIcon={<ArrowRight />} />
+      <Button {...args} isLoading={isLoading} startIcon={<Save />} endIcon={<ArrowRight />} />
+    </div>
+  );
+}
+
+export const LoadingWithIcons = meta.story({
+  args: { children: "Save this week’s training plan" },
+  parameters: { controls: { exclude: ["isLoading"] } },
+  render: (args) => <LoadingWithIconsExample {...args} />,
 });

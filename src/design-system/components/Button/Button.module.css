@@ -7,6 +7,11 @@
   --button-focus-ring: var(--color-focus-ring);
   --button-disabled-background: var(--color-disabled-background);
   --button-disabled-text: var(--color-disabled-text);
+  --button-icon-size: 1em;
+  --button-icon-gap: var(--space-1);
+  --button-spinner-size: var(--button-icon-size);
+  --button-spinner-stroke: 0.125rem;
+  --button-spinner-duration: 0.8s;
 
   display: inline-flex;
   align-items: center;
@@ -59,12 +64,31 @@
   --button-font-size: var(--font-size-lg);
 }
 
+.iconSlot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
+}
+
+.iconSlot > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.startIcon {
+  margin-inline-end: var(--button-icon-gap);
+}
+
+.endIcon {
+  margin-inline-start: var(--button-icon-gap);
+}
+
 .reserveLoadingSpace {
-  --button-spinner-size: 1em;
   --button-spinner-inset: var(--space-2);
   --button-spinner-gap: var(--space-1);
-  --button-spinner-stroke: 0.125rem;
-  --button-spinner-duration: 0.8s;
 
   position: relative;
   padding-inline: calc(
@@ -72,11 +96,14 @@
   );
 }
 
-.spinner {
+.floatingSpinner {
   position: absolute;
   inset-inline-start: var(--button-spinner-inset);
   inset-block: 0;
   margin-block: auto;
+}
+
+.spinner {
   box-sizing: border-box;
   inline-size: var(--button-spinner-size);
   block-size: var(--button-spinner-size);

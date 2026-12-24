@@ -1,22 +1,30 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ReactElement, ReactNode } from "react";
 import styles from "./Button.module.css";
 
 export type ButtonProps = Omit<ComponentProps<"button">, "children" | "dangerouslySetInnerHTML"> & {
   variant?: "primary" | "secondary";
   size?: "small" | "medium" | "large";
+  /** Decorative icon before the label. Must be non-interactive and non-focusable. */
+  startIcon?: ReactElement;
+  /** Decorative icon after the label. Must be non-interactive and non-focusable. */
+  endIcon?: ReactElement;
   /**
    * Parent-controlled loading state. Omit to keep the standard layout. Pass false
-   * to reserve spinner space, or true to show the spinner and block activation
-   * while keeping the button focusable unless it is natively disabled.
+   * to reserve spinner space when there is no start icon. Pass true to show
+   * the spinner and block activation while keeping the button focusable
+   * unless it is natively disabled. A start icon already reserves the slot.
    * Forms must also guard against duplicate submissions through other paths.
    */
   isLoading?: boolean;
+  /** Provide meaningful accessible content. The decorative icons do not name the button. */
   children: ReactNode;
 };
 
 export function Button({
   variant = "primary",
   size = "medium",
+  startIcon,
+  endIcon,
   isLoading,
   type = "button",
   className,
@@ -27,6 +35,13 @@ export function Button({
   "aria-busy": ariaBusy,
   ...props
 }: ButtonProps) {
+  const spinner = isLoading ? (
+    <span
+      className={startIcon ? styles.spinner : `${styles.spinner} ${styles.floatingSpinner}`}
+      aria-hidden="true"
+    />
+  ) : null;
+
   return (
     <button
       {...props}
@@ -46,15 +61,26 @@ export function Button({
         styles.button,
         styles[variant],
         styles[size],
-        isLoading !== undefined && styles.reserveLoadingSpace,
+        !startIcon && isLoading !== undefined && styles.reserveLoadingSpace,
         isLoading && styles.loading,
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      {isLoading && <span className={styles.spinner} aria-hidden="true" />}
+      {startIcon ? (
+        <span className={`${styles.iconSlot} ${styles.startIcon}`} aria-hidden="true">
+          {isLoading ? spinner : startIcon}
+        </span>
+      ) : (
+        spinner
+      )}
       {children}
+      {endIcon && (
+        <span className={`${styles.iconSlot} ${styles.endIcon}`} aria-hidden="true">
+          {endIcon}
+        </span>
+      )}
     </button>
   );
 }
