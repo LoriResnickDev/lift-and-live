@@ -29,7 +29,7 @@
 
   /* Backgrounds */
   --color-background-page: var(--neutral-0);
-  --color-background-card: var(--neutral-0);
+  --color-background-card: var(--neutral-50);
   --color-background-subtle: var(--neutral-50);
 
   /* Interaction states */
