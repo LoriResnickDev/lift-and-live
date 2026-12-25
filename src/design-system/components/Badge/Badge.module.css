@@ -7,6 +7,7 @@
   max-inline-size: 100%;
   padding-block: var(--space-1);
   padding-inline: var(--space-3);
+  border: 1px solid var(--badge-border);
   border-radius: var(--radius-badge);
   background-color: var(--badge-background);
   color: var(--badge-text);
@@ -22,34 +23,41 @@
 .blue {
   --badge-background: var(--color-badge-blue-background);
   --badge-text: var(--color-badge-blue-text);
+  --badge-border: var(--color-badge-blue-border);
 }
 
 .rose {
   --badge-background: var(--color-badge-rose-background);
   --badge-text: var(--color-badge-rose-text);
+  --badge-border: var(--color-badge-rose-border);
 }
 
 .teal {
   --badge-background: var(--color-badge-teal-background);
   --badge-text: var(--color-badge-teal-text);
+  --badge-border: var(--color-badge-teal-border);
 }
 
 .neutral {
   --badge-background: var(--color-badge-neutral-background);
   --badge-text: var(--color-badge-neutral-text);
+  --badge-border: var(--color-badge-neutral-border);
 }
 
 .green {
   --badge-background: var(--color-badge-green-background);
   --badge-text: var(--color-badge-green-text);
+  --badge-border: var(--color-badge-green-border);
 }
 
 .amber {
   --badge-background: var(--color-badge-amber-background);
   --badge-text: var(--color-badge-amber-text);
+  --badge-border: var(--color-badge-amber-border);
 }
 
 .red {
   --badge-background: var(--color-badge-red-background);
   --badge-text: var(--color-badge-red-text);
+  --badge-border: var(--color-badge-red-border);
 }

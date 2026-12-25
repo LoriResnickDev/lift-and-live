@@ -21,26 +21,32 @@
 
   /* Blue */
   --blue-100: #e7f0ff;
+  --blue-300: #adc3e5;
   --blue-800: #234b85;
 
   /* Rose */
   --rose-100: #f9dfef;
+  --rose-300: #dbaacb;
   --rose-800: #853360;
 
   /* Teal */
   --teal-100: #c8e9ec;
+  --teal-300: #8ebfc5;
   --teal-800: #175762;
 
   /* Green */
   --green-100: #eaf7ea;
+  --green-300: #b0d3b3;
   --green-800: #285c30;
 
   /* Amber */
   --amber-100: #fff6db;
+  --amber-300: #ddc68b;
   --amber-800: #75561b;
 
   /* Red */
   --red-100: #ffd6cc;
+  --red-300: #e3a097;
   --red-800: #8b3025;
 
   /* Spacing */
