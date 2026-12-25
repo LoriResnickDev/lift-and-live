@@ -37,6 +37,27 @@
   --color-disabled-background: var(--neutral-300);
   --color-disabled-text: var(--neutral-700);
 
+  /* Badge */
+  --color-badge-blue-background: var(--blue-100);
+  --color-badge-blue-text: var(--blue-800);
+  --color-badge-rose-background: var(--rose-100);
+  --color-badge-rose-text: var(--rose-800);
+  --color-badge-teal-background: var(--teal-100);
+  --color-badge-teal-text: var(--teal-800);
+  --color-badge-green-background: var(--green-100);
+  --color-badge-green-text: var(--green-800);
+  --color-badge-amber-background: var(--amber-100);
+  --color-badge-amber-text: var(--amber-800);
+  --color-badge-red-background: var(--red-100);
+  --color-badge-red-text: var(--red-800);
+  --color-badge-neutral-background: var(--neutral-75);
+  --color-badge-neutral-text: var(--neutral-700);
+
+  /* Chip */
+  --color-chip-background: var(--purple-50);
+  --color-chip-border: var(--purple-150);
+  --color-chip-text: var(--purple-800);
+
   /* Layout spacing */
   --space-page-padding: var(--space-8);
   --space-section-gap: var(--space-6);

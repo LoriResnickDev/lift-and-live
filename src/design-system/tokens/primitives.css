@@ -1,6 +1,8 @@
 :root {
   /* Purple */
+  --purple-50: #f3edf9;
   --purple-100: #e6dbf6;
+  --purple-150: #dfd2ee;
   --purple-200: #d6c7f0;
   --purple-300: #c3afe6;
   --purple-600: #6948a0;
@@ -10,11 +12,36 @@
   /* Neutral */
   --neutral-0: #ffffff;
   --neutral-50: #f7f7f7;
+  --neutral-75: #f5f5f5;
   --neutral-100: #eeeeee;
   --neutral-300: #cccccc;
   --neutral-500: #777777;
   --neutral-700: #444444;
   --neutral-900: #222222;
+
+  /* Blue */
+  --blue-100: #e7f0ff;
+  --blue-800: #234b85;
+
+  /* Rose */
+  --rose-100: #f9dfef;
+  --rose-800: #853360;
+
+  /* Teal */
+  --teal-100: #c8e9ec;
+  --teal-800: #175762;
+
+  /* Green */
+  --green-100: #eaf7ea;
+  --green-800: #285c30;
+
+  /* Amber */
+  --amber-100: #fff6db;
+  --amber-800: #75561b;
+
+  /* Red */
+  --red-100: #ffd6cc;
+  --red-800: #8b3025;
 
   /* Spacing */
   --space-0: 0;

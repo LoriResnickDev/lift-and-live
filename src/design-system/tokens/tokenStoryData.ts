@@ -6,7 +6,9 @@ type TokenGroup = {
   tokens: { name: string; declaration: string }[];
 };
 
-function readTokenGroups(css: string, includeToken: (name: string) => boolean) {
+type TokenFilter = (name: string, declaration: string) => boolean;
+
+function readTokenGroups(css: string, includeToken: TokenFilter) {
   const groups: TokenGroup[] = [];
   let current: TokenGroup | undefined;
 
@@ -17,16 +19,18 @@ function readTokenGroups(css: string, includeToken: (name: string) => boolean) {
     if (heading) {
       current = { name: heading, tokens: [] };
       groups.push(current);
-    } else if (includeToken(name)) {
+    } else {
+      const value = declaration.trim();
+      if (!includeToken(name, value)) continue;
       if (!current) throw new Error(`Token ${name} is missing a section comment.`);
-      current.tokens.push({ name, declaration: declaration.trim() });
+      current.tokens.push({ name, declaration: value });
     }
   }
 
   return groups.filter((group) => group.tokens.length > 0);
 }
 
-export function getTokenGroups(kind: "primitive" | "semantic", includeToken: (name: string) => boolean) {
+export function getTokenGroups(kind: "primitive" | "semantic", includeToken: TokenFilter) {
   return readTokenGroups(kind === "primitive" ? primitives : semantic, includeToken);
 }
 

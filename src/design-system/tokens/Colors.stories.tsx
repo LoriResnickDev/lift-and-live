@@ -4,8 +4,10 @@ import swatchStyles from "./Colors.stories.module.css";
 import styles from "./TokenStories.module.css";
 import { getTokenGroups } from "./tokenStoryData";
 
-// Primitive color names use palette prefixes. Semantic color names share the --color- prefix.
-const primitiveGroups = getTokenGroups("primitive", (name) => /^--(?:purple|neutral)-/.test(name));
+// Color primitives are authored as hex literals. Named colors, aliases, and CSS color
+// functions would need an expanded filter if the palette adopts them.
+const hexColor = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+const primitiveGroups = getTokenGroups("primitive", (_, declaration) => hexColor.test(declaration));
 const semanticGroups = getTokenGroups("semantic", (name) => name.startsWith("--color-"));
 
 function ColorSwatch({ name, primitive }: { name: string; primitive?: string }) {
