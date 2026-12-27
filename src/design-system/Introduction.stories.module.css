@@ -1,0 +1,128 @@
+.overview {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--space-10);
+  max-inline-size: 68rem;
+  margin-inline: auto;
+  padding: clamp(var(--space-4), 4vw, var(--space-8));
+  background-color: var(--color-background-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}
+
+.overview :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.overview :is(h1, h2, h3) {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
+}
+
+.overview h1 {
+  color: var(--color-brand-primary);
+  font-size: clamp(var(--font-size-2xl), 5vw, var(--font-size-page-title));
+}
+
+.overview h2 {
+  font-size: var(--font-size-section-title);
+}
+
+.overview h3 {
+  font-size: var(--font-size-label);
+}
+
+.hero,
+.section,
+.foundation,
+.examples,
+.principle {
+  display: grid;
+  gap: var(--space-inline-gap);
+}
+
+.hero {
+  gap: var(--space-stack-gap);
+  padding-block: var(--space-content-gap) var(--space-section-gap);
+  border-block-end: 1px solid var(--color-border-medium);
+}
+
+.subtitle {
+  font-size: var(--font-size-lg);
+}
+
+.description,
+.foundation p,
+.examples p,
+.principle p {
+  color: var(--color-text-secondary);
+}
+
+.description {
+  max-inline-size: 66ch;
+}
+
+.technologies,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-inline-gap);
+}
+
+.technologies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section,
+.foundationGrid,
+.showcase,
+.principleGrid {
+  display: grid;
+  gap: var(--space-content-gap);
+}
+
+/* .foundationGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+} */
+
+.foundationGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.foundation,
+.examples {
+  align-content: start;
+}
+
+.showcase,
+.principleGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.principle {
+  align-content: start;
+  padding-block-start: var(--space-stack-gap);
+  border-block-start: 1px solid var(--color-border-medium);
+}
+
+@media (width < 60rem) {
+  .foundationGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 38rem) {
+  .foundationGrid,
+  .showcase,
+  .principleGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
