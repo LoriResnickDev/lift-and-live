@@ -107,6 +107,35 @@ function Introduction() {
           ))}
         </div>
       </section>
+
+      <section
+        className={`${styles.section} ${styles.keyboardGuide}`}
+        aria-labelledby="overview-keyboard"
+      >
+        <h2 id="overview-keyboard">Keyboard navigation</h2>
+        <ul className={styles.keyboardSteps}>
+          <li>
+            Press <kbd>Tab</kbd> or <kbd>Shift+Tab</kbd> to navigate between interactive components and
+            observe their focus indicators.
+          </li>
+          <li>
+            Press and hold <kbd>Space</kbd> to observe a button’s pressed state.
+          </li>
+          <li>
+            Visit <strong>Button → Loading Activation</strong> to verify activation using either{" "}
+            <kbd>Enter</kbd> or <kbd>Space</kbd> through the displayed activation count.
+          </li>
+        </ul>
+        <p>
+          <strong>Safari on macOS:</strong> To enable tab navigation across all interactive elements,
+          go to Safari → Settings → Advanced and enable “Press Tab to highlight each item on a
+          webpage.” See{" "}
+          <a href="https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac">
+            Apple’s Safari keyboard shortcuts and gestures guide
+          </a>
+          .
+        </p>
+      </section>
     </main>
   );
 }
