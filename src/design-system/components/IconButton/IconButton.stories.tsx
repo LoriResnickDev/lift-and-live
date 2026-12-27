@@ -1,4 +1,5 @@
 import { Pencil, Plus, Settings, Trash2 } from "lucide-react";
+import { ComponentDocs } from "../../../../.storybook/ComponentDocs";
 import preview from "../../../../.storybook/preview";
 import { Button } from "../Button/Button";
 import { IconButton } from "./IconButton";
@@ -16,7 +17,12 @@ const meta = preview.meta({
     disabled: false,
   },
   argTypes: {
-    icon: { control: false },
+    icon: {
+      control: false,
+      description: "Decorative icon. Its content must be non-interactive and non-focusable.",
+      type: { name: "other", value: "ReactElement", required: true },
+      table: { type: { summary: "ReactElement" } },
+    },
     "aria-label": { control: "text" },
     variant: { control: "radio", options: ["primary", "secondary"] },
     size: { control: "radio", options: ["small", "medium", "large"] },
@@ -24,8 +30,11 @@ const meta = preview.meta({
   },
   parameters: {
     docs: {
+      page: ComponentDocs,
       description: {
         component: [
+          "A square, icon-only button that shares Button's visual variants, sizing scale, and interaction states.",
+          "",
           "Use a meaningful, non-empty `aria-label` that describes the action. The icon is decorative and must contain only non-interactive, non-focusable content.",
           "",
           "Lucide icons can opt in to the stroke width for the selected button size:",
@@ -43,11 +52,12 @@ const meta = preview.meta({
         ].join("\n"),
       },
     },
-    controls: { exclude: excludedControls },
   },
 });
 
-export const Playground = meta.story({});
+export const Playground = meta.story({
+  parameters: { controls: { exclude: excludedControls } },
+});
 
 export const Primary = meta.story({
   parameters: {

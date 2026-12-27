@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Save } from "lucide-react";
+import { ComponentDocs } from "../../../../.storybook/ComponentDocs";
 import preview from "../../../../.storybook/preview";
 import { Button, type ButtonProps } from "./Button";
 
@@ -16,11 +17,15 @@ const meta = preview.meta({
     disabled: { control: "boolean" },
     startIcon: {
       control: false,
+      type: { name: "other", value: "ReactElement", required: false },
+      table: { type: { summary: "ReactElement" } },
       description:
         "Decorative, non-focusable icon before the label. Loading replaces it with the spinner.",
     },
     endIcon: {
       control: false,
+      type: { name: "other", value: "ReactElement", required: false },
+      table: { type: { summary: "ReactElement" } },
       description:
         "Decorative, non-focusable icon after the label. It stays visible while loading.",
     },
@@ -30,10 +35,20 @@ const meta = preview.meta({
         "Omit for the standard layout. Without a start icon, false reserves spinner space. True shows the spinner and blocks activation without removing focus.",
     },
   },
-  parameters: { controls: { exclude: excludedControls } },
+  parameters: {
+    docs: {
+      page: ComponentDocs,
+      description: {
+        component:
+          "A reusable native button supporting two visual variants, three sizes, optional decorative icons, and parent-controlled loading. Designed to support keyboard interaction, visible focus indicators, stable layouts during loading, and reduced-motion preferences.",
+      },
+    },
+  },
 });
 
-export const Playground = meta.story({});
+export const Playground = meta.story({
+  parameters: { controls: { exclude: excludedControls } },
+});
 
 export const Primary = meta.story({
   parameters: {
@@ -172,14 +187,17 @@ export const LoadingActivation = meta.story({
 });
 
 export const StartIcon = meta.story({
+  parameters: { controls: { exclude: excludedControls } },
   args: { startIcon: <Save /> },
 });
 
 export const EndIcon = meta.story({
+  parameters: { controls: { exclude: excludedControls } },
   args: { endIcon: <ArrowRight /> },
 });
 
 export const BothIcons = meta.story({
+  parameters: { controls: { exclude: excludedControls } },
   args: { startIcon: <Save />, endIcon: <ArrowRight /> },
 });
 
