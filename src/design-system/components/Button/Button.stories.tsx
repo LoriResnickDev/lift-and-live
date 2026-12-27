@@ -3,6 +3,8 @@ import { ArrowRight, Save } from "lucide-react";
 import preview from "../../../../.storybook/preview";
 import { Button, type ButtonProps } from "./Button";
 
+const excludedControls = ["startIcon", "endIcon"];
+
 const meta = preview.meta({
   title: "Design System/Components/Button",
   component: Button,
@@ -14,11 +16,13 @@ const meta = preview.meta({
     disabled: { control: "boolean" },
     startIcon: {
       control: false,
-      description: "Decorative, non-focusable icon before the label. Loading replaces it with the spinner.",
+      description:
+        "Decorative, non-focusable icon before the label. Loading replaces it with the spinner.",
     },
     endIcon: {
       control: false,
-      description: "Decorative, non-focusable icon after the label. It stays visible while loading.",
+      description:
+        "Decorative, non-focusable icon after the label. It stays visible while loading.",
     },
     isLoading: {
       control: "boolean",
@@ -26,6 +30,7 @@ const meta = preview.meta({
         "Omit for the standard layout. Without a start icon, false reserves spinner space. True shows the spinner and blocks activation without removing focus.",
     },
   },
+  parameters: { controls: { exclude: excludedControls } },
 });
 
 export const Playground = meta.story({});
@@ -53,13 +58,13 @@ function renderSizes(args: ButtonProps) {
 }
 
 export const Sizes = meta.story({
-  parameters: { controls: { exclude: ["variant", "size"] } },
+  parameters: { controls: { exclude: [...excludedControls, "variant", "size"] } },
   render: renderSizes,
 });
 
 export const Disabled = meta.story({
   args: { disabled: true },
-  parameters: { controls: { exclude: ["variant", "disabled"] } },
+  parameters: { controls: { exclude: [...excludedControls, "variant", "disabled", "isLoading"] } },
   render: (args) => (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-inline-gap)" }}>
       <Button {...args} variant="primary" disabled />
@@ -70,7 +75,9 @@ export const Disabled = meta.story({
 
 export const LoadingSizes = meta.story({
   args: { isLoading: true },
-  parameters: { controls: { exclude: ["variant", "size", "isLoading"] } },
+  parameters: {
+    controls: { exclude: [...excludedControls, "variant", "size", "isLoading", "disabled"] },
+  },
   render: renderSizes,
 });
 
@@ -93,12 +100,12 @@ function LoadingTransitionExample(args: ButtonProps) {
 }
 
 export const LoadingTransition = meta.story({
-  parameters: { controls: { exclude: ["isLoading"] } },
+  parameters: { controls: { exclude: [...excludedControls, "isLoading", "disabled"] } },
   render: (args) => <LoadingTransitionExample {...args} />,
 });
 
 export const LoadingSpaceComparison = meta.story({
-  parameters: { controls: { exclude: ["variant", "isLoading", "disabled"] } },
+  parameters: { controls: { exclude: [...excludedControls, "variant", "isLoading", "disabled"] } },
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--space-content-gap)" }}>
       {(["primary", "secondary"] as const).map((variant) => (
@@ -108,7 +115,9 @@ export const LoadingSpaceComparison = meta.story({
             {([undefined, false, true] as const).map((isLoading) => (
               <div key={String(isLoading)}>
                 <p style={{ marginBlock: "0 var(--space-inline-gap)" }}>
-                  <code>{isLoading === undefined ? "isLoading omitted" : `isLoading={${isLoading}}`}</code>
+                  <code>
+                    {isLoading === undefined ? "isLoading omitted" : `isLoading={${isLoading}}`}
+                  </code>
                 </p>
                 <Button {...args} variant={variant} isLoading={isLoading} />
               </div>
@@ -145,7 +154,7 @@ function LoadingActivationExample(args: ButtonProps) {
 }
 
 export const LoadingActivation = meta.story({
-  parameters: { controls: { exclude: ["isLoading", "disabled"] } },
+  parameters: { controls: { exclude: [...excludedControls, "isLoading", "disabled"] } },
   render: (args) => <LoadingActivationExample {...args} />,
 });
 
@@ -163,7 +172,7 @@ export const BothIcons = meta.story({
 
 export const IconSizes = meta.story({
   args: { startIcon: <Save />, endIcon: <ArrowRight /> },
-  parameters: { controls: { exclude: ["variant", "size"] } },
+  parameters: { controls: { exclude: [...excludedControls, "variant", "size"] } },
   render: renderSizes,
 });
 
@@ -189,6 +198,6 @@ function LoadingWithIconsExample(args: ButtonProps) {
 
 export const LoadingWithIcons = meta.story({
   args: { children: "Save this week’s training plan" },
-  parameters: { controls: { exclude: ["isLoading"] } },
+  parameters: { controls: { exclude: [...excludedControls, "isLoading", "disabled"] } },
   render: (args) => <LoadingWithIconsExample {...args} />,
 });

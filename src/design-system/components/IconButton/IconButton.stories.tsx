@@ -3,6 +3,8 @@ import preview from "../../../../.storybook/preview";
 import { Button } from "../Button/Button";
 import { IconButton } from "./IconButton";
 
+const excludedControls = ["icon"];
+
 const meta = preview.meta({
   title: "Design System/Components/IconButton",
   component: IconButton,
@@ -41,6 +43,7 @@ const meta = preview.meta({
         ].join("\n"),
       },
     },
+    controls: { exclude: excludedControls },
   },
 });
 
@@ -66,7 +69,7 @@ const comparisonStyle = {
 } as const;
 
 export const Sizes = meta.story({
-  parameters: { controls: { exclude: ["variant", "size"] } },
+  parameters: { controls: { exclude: [...excludedControls, "variant", "size"] } },
   render: (args) => (
     <div style={comparisonStyle}>
       {sizes.map((size) => (
@@ -86,7 +89,7 @@ export const Sizes = meta.story({
 
 export const Disabled = meta.story({
   args: { disabled: true },
-  parameters: { controls: { exclude: ["variant", "disabled"] } },
+  parameters: { controls: { exclude: [...excludedControls, "variant", "disabled"] } },
   render: (args) => (
     <div style={rowStyle}>
       <IconButton {...args} variant="primary" disabled />
@@ -96,7 +99,7 @@ export const Disabled = meta.story({
 });
 
 export const MatchingButtonHeights = meta.story({
-  parameters: { controls: { exclude: ["size"] } },
+  parameters: { controls: { exclude: [...excludedControls, "size"] } },
   render: (args) => (
     <div style={comparisonStyle}>
       {sizes.map((size) => (
@@ -112,7 +115,7 @@ export const MatchingButtonHeights = meta.story({
 });
 
 export const CommonIcons = meta.story({
-  parameters: { controls: { exclude: ["aria-label"] } },
+  parameters: { controls: { exclude: [...excludedControls, "aria-label"] } },
   render: (args) => (
     <div style={rowStyle}>
       <IconButton
