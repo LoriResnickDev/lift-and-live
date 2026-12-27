@@ -49,9 +49,22 @@ const meta = preview.meta({
 
 export const Playground = meta.story({});
 
-export const Primary = meta.story({});
+export const Primary = meta.story({
+  parameters: {
+    controls: {
+      exclude: [...excludedControls, "variant"],
+    },
+  },
+});
 
-export const Secondary = meta.story({ args: { variant: "secondary" } });
+export const Secondary = meta.story({
+  args: { variant: "secondary" },
+  parameters: {
+    controls: {
+      exclude: [...excludedControls, "variant"],
+    },
+  },
+});
 
 const sizes = ["small", "medium", "large"] as const;
 
