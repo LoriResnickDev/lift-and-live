@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "liftandlive-storybook",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "liftandlive-storybook.loriresnick.dev",
+      "custom_domain": true,
+    },
+  ],
+  "assets": {
+    "directory": "./storybook-static",
+    "html_handling": "none",
+    "not_found_handling": "single-page-application",
+  },
+}
