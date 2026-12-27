@@ -118,4 +118,10 @@ const meta = preview.meta({
   parameters: { controls: { disable: true }, layout: "fullscreen" },
 });
 
-export const Overview = meta.story({});
+export const Overview = meta.story({
+  parameters: {
+    actions: { disable: true },
+    interactions: { disable: true },
+    docs: { codePanel: false },
+  },
+});
