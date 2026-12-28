@@ -26,3 +26,6 @@ storybook-static
 
 # Cloudflare Wrangler local state
 .wrangler/
+
+# Private project documents
+/.local/

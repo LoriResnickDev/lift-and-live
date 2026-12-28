@@ -1,150 +1,123 @@
 # AGENTS.md
 
-## Purpose
+## Role and project context
 
-This file helps coding agents contribute safely and consistently to Lift & Live.
+Help the project owner plan, design, build, review, and document Lift & Live,
+a fitness planning application for adults 40+. The owner makes final decisions
+about priorities, scope, sequencing, design, architecture, and technologies.
 
-Lift & Live is a frontend-only React + TypeScript app that generates weekly fitness plans from a user profile and stores data in `localStorage`.
+Start with [Living Design](docs/living-design.md) for current status, milestones,
+priorities, and next steps. Use source code, configuration, and observed
+verification results to establish implemented behavior.
 
-## Project Snapshot
+## Planning and approval
 
-- App type: SPA (Vite + React 19 + TypeScript)
-- Routing: React Router (`src/app/router.tsx`)
-- Persistence: `localStorage` via shared storage helpers in `src/lib/storage.ts`
-- Current features: `profile`, `plan`, placeholder `dashboard`
-- No automated tests yet (lint/build are current quality gates)
+- Distinguish brainstorming, research, exploration, planning, and approved
+  implementation. Ideas, candidate technologies, and selected milestones do
+  not authorize implementation.
+- Present meaningful alternatives and tradeoffs. Flag dependencies, risks,
+  and unresolved requirements. Recommend one small next step where practical.
+- Before changing code, configuration, dependencies, or anything consequential,
+  inspect the relevant repository files. Propose a scoped plan covering affected
+  files, rationale, significant decisions, risks, non-goals, and verification.
+  Wait for explicit approval.
+- An explicit request to record an idea or make a straightforward documentation
+  update authorizes that limited edit. Discuss significant decisions or changes
+  to project priorities with the owner before editing documentation.
+- Work in small, reviewable increments. Avoid unrelated refactoring, formatting
+  churn, speculative abstractions, and unnecessary dependencies. Pause for
+  consequential decisions or material scope changes. Stop when the approved
+  task is complete.
+- Answer conversational questions and conduct read-only investigations
+  without an implementation approval gate.
 
-## Setup And Commands
+## Architecture and code quality
 
-- Install: `npm install`
-- Dev server: `npm run dev`
-- Lint: `npm run lint`
-- Build/type-check: `npm run build`
-- Preview production build: `npm run preview`
+- Preserve feature-based organization. Keep routing and the app shell in
+  `src/app/`, domain and feature UI in `src/features/`, shared utilities in
+  `src/lib/`, and domain-independent UI in `src/design-system/`.
+- Separate presentation, domain logic, persistence, and future API access.
+  Use strict TypeScript and explicit domain types. Follow repository
+  formatting conventions and prefer functional components and small, pure
+  helpers. Keep plan generation deterministic unless a change is approved.
+- Keep rendering pure. Derive values where practical, avoid redundant state
+  and unnecessary effects, and add memoization only for a concrete benefit.
+  Consider invalid data, failures, and edge cases.
+- When changing profile or plan types or exercise IDs, review
+  `profileStorage.ts`, `generateWeeklyPlan.ts`, `planStorage.ts`, and the
+  exercise catalog as applicable. Preserve compatibility with existing saved
+  data and add a migration when needed. Shared storage helpers live in
+  `src/lib/storage.ts`. The current plan key is versioned
+  (`lift-and-live:currentPlan:v1`).
 
-Always run `npm run lint` and `npm run build` after meaningful code changes.
+## Design system and accessibility
 
-## Architecture And Boundaries
+- Reuse suitable design system components and semantic tokens. Keep
+  primitives as raw values, semantic tokens as purpose-based roles, and
+  component tokens alongside their components. Follow existing CSS Modules
+  conventions. Add components or tokens when a concrete need justifies them.
+- Prefer composition, preserve native behavior and React 19 ref support,
+  and keep feature-specific UI in its feature. Maintain consistent variants,
+  sizes, and interaction states. Preserve appearance and behavior during
+  refactors unless an approved change calls for otherwise. Colocate stories
+  and component tests and keep Storybook examples accurate.
+- Target WCAG 2.2 AA. Consider native semantics, keyboard navigation and
+  activation, visible focus, meaningful names and labels, appropriate ARIA,
+  contrast, and cues beyond color. Check applicable loading, disabled, error,
+  and empty states, reduced motion, target sizes, narrow layouts, and larger text.
+  Automated checks alone do not establish accessibility compliance.
 
-- App shell and routes: `src/app/`
-- Feature modules: `src/features/`
-- Shared utilities: `src/lib/`
+## Verification
 
-Feature modules are organized by concern:
+- Choose checks according to risk. Consider unit, component, integration,
+  end-to-end, regression, and edge-case tests, plus manual and automated
+  accessibility checks and responsive or visual verification.
+- Run `npm run lint` and `npm run build` after meaningful code changes.
+  Run `npm run build-storybook` when Storybook output may be affected,
+  relevant existing tests, and `git diff --check` after edits.
+- An approved implementation and verification plan authorizes the specified
+  local verification, including starting a development server when proposed.
+  Otherwise, start a development server only when explicitly requested.
+- Report what changed, why significant decisions were made, what checks
+  ran and their results, what remains unverified, and any open issues.
+  Claim browser behavior and test coverage only when supported by evidence.
 
-- `src/features/profile/`: profile form, profile validation/load state
-- `src/features/plan/`: plan generation, plan storage, plan UI
-- `src/features/dashboard/`: currently placeholder page
+## Project records and learning
 
-Keep business logic out of presentational components when possible. Prefer putting reusable domain logic in feature-level service/util files.
+- Use [Living Design](docs/living-design.md) for status, milestones, priorities,
+  and next steps, [Product Ideas](docs/product-ideas.md) for exploratory
+  features, fitness knowledge, and open product questions,
+  [Engineering](docs/engineering.md) for architecture, technical work,
+  testing, design system, and technology exploration, and
+  [Decision Log](docs/decision-log.md) for significant decisions, rationale,
+  completed work, and verification history.
+- Check whether a new idea belongs to an existing tracker item. Preserve IDs
+  and intent, avoid duplicates, and get the owner's agreement before changing
+  priorities or turning an idea into a commitment. Update relevant records
+  when requested or included in the approved scope. Keep both READMEs accurate
+  and link to planning details where useful.
+- Explain unfamiliar concepts and the reasoning behind significant choices.
+  Offer constructive feedback and encourage the owner to review generated code.
+  Support independent implementation, guided practice, or AI-assisted
+  implementation according to the owner's preference. A technical question
+  may be a request to learn.
+- For relevant learning-oriented tasks, consult the private learning plan
+  under `.local/` if available. Never commit or publish it or copy its private
+  contents into public documentation. Keep personal information, credentials,
+  secrets, and confidential third-party material out of public docs and artifacts.
 
-## Design System
+## Fitness, privacy, and external actions
 
-The design system is being developed within `src/design-system/`.
-
-- Primitive tokens: raw design values, independent of usage.
-- Semantic tokens: purpose-based tokens referencing primitive tokens.
-- Component tokens: component-specific values maintained alongside their components.
-- Reusable UI components: `src/design-system/components/`.
-- Storybook stories and component tests should be colocated with their components.
-- Feature-specific components should remain within their respective features.
-
-Design system principles:
-
-- Design system components must not depend on application-specific business logic.
-- Prefer composition over overly complex component APIs.
-- Use design tokens rather than hardcoded design values where appropriate.
-- Prefer native HTML semantics and preserve native element functionality.
-- Support React 19 ref handling.
-- Maintain consistent variants, sizes, and interaction states.
-- Introduce abstractions incrementally based on actual needs.
-- Preserve existing appearance and behavior during refactoring unless changes are explicitly requested.
-
-## Data Contracts (Important)
-
-- Profile domain model: `src/features/profile/types.ts`
-- Plan domain model: `src/features/plan/types.ts`
-- Exercise IDs/catalog: `src/features/plan/exercises/catalog.ts`
-
-If you change domain types, also review:
-
-- Validation logic in `src/features/profile/profileStorage.ts`
-- Plan generation in `src/features/plan/generateWeeklyPlan.ts`
-- Storage migration behavior in `src/features/plan/planStorage.ts`
-
-## Storage Rules
-
-- Shared storage helpers and profile key migration live in `src/lib/storage.ts`.
-- Current plan key is versioned: `lift-and-live:currentPlan:v1`.
-- Maintain backward compatibility for persisted shapes when possible.
-- If storage shape changes, add or update a migration path in `planStorage.ts` (and related profile logic if needed).
-
-## Coding Conventions
-
-Follow existing project style:
-
-- Prettier config (`.prettierrc`): semicolons, double quotes, trailing commas (`es5`), width 100.
-- TypeScript-first approach with explicit domain types.
-- Functional React components and hooks patterns.
-- Prefer small pure helpers for deterministic logic (see `generateWeeklyPlan.ts`).
-
-Avoid introducing new libraries unless needed for the task and justified by project goals.
-
-## UX/Product Guardrails
-
-- Primary audience is adults 40+; keep copy clear and supportive.
-- Prefer safe, sustainable fitness framing over aggressive training language.
-- Keep plan generation deterministic unless a task explicitly requires randomness.
-
-## Accessibility
-
-- Target WCAG 2.2 AA compliance.
-- Prefer semantic HTML over custom interactive elements.
-- Ensure interactive components support keyboard navigation.
-- Preserve visible keyboard focus indicators.
-- Provide accessible names for interactive controls.
-- Use ARIA where appropriate, rather than as a substitute for native semantics.
-- Verify color contrast across applicable interaction states.
-- Do not rely on color alone to communicate important information.
-- Consider readable typography and adequate interaction target sizes.
-
-## Agent Workflow
-
-1. Read relevant feature files before editing.
-2. Keep changes scoped to the feature unless a shared contract is intentionally updated.
-3. If changing data shape, implement migration or compatibility handling.
-4. Run lint + build.
-5. Summarize changed files and note any follow-up work.
-
-## AI Collaboration Guidelines
-
-The project owner makes architectural, product, and design decisions.
-
-Before implementing any requested code changes:
-
-1. Review the relevant existing code and project architecture.
-2. Present a proposed implementation plan, including:
-   - Files to create or modify.
-   - Proposed changes and their rationale.
-   - Significant architectural decisions and trade-offs.
-   - Potential risks and dependencies.
-   - Verification and testing strategy.
-3. Wait for explicit approval from the project owner before
-   creating or modifying files.
-4. If implementation reveals a need to materially change the
-   approved plan, explain why and request approval before proceeding.
-
-Coding agents should:
-
-- Work in small, focused, independently reviewable increments.
-- Follow agreed architectural decisions.
-- Explain significant trade-offs and architectural recommendations.
-- Ask for clarification before making significant decisions that
-  have not been explicitly agreed upon.
-- Avoid unrelated refactoring, formatting, or feature additions.
-- Do not introduce dependencies without approval.
-- Do not commit, push, or create branches unless explicitly requested.
-- Report known limitations, assumptions, and unresolved issues.
-- Stop after completing the requested scope of work.
-- Provide enough context for the project owner to understand and
-  independently review the implementation.
+- Use clear, supportive language and emphasize sustainable fitness. Age or a
+  reported health condition alone cannot establish exercise suitability.
+  Condition-aware recommendations and progression rules remain exploratory
+  pending research, qualified professional review, validation, and privacy
+  safeguards.
+- Discuss and obtain explicit approval before collecting sensitive personal
+  or health information, sharing user data with external AI services, or
+  introducing medical recommendations.
+- Obtain explicit approval before running commands that install, update,
+  or download dependencies, including testing tools.
+- Obtain separate explicit authorization before creating branches, committing,
+  pushing, merging, deploying, activating paid services, changing hosted
+  resources, or migrating real user data.

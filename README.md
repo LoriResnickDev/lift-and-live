@@ -87,6 +87,8 @@ Public deployment of the application to Cloudflare is planned. The existing Work
 2. Polish and verify existing application functionality.
 3. Deploy the initial application to Cloudflare.
 
+See [Living Design](docs/living-design.md) for milestones, current priorities, and links to the planning documents.
+
 ## Future Areas of Exploration
 
 Potential directions include richer exercise guidance, workout personalization, longer-term fitness planning, progress tracking, and backend integration. Engineering exploration may include automated testing, schema validation, form tooling, and API design.
