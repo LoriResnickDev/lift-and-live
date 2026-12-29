@@ -43,7 +43,7 @@ export default function ProfileForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} style={{ display: "grid", gap: "1rem", maxWidth: 520 }}>
+    <form className="profileForm" onSubmit={onSubmit}>
       <label>
         Age range
         <select

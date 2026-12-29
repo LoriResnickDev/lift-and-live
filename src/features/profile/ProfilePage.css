@@ -82,6 +82,16 @@
   color: var(--color-text-secondary);
 }
 
+.profileForm {
+  display: grid;
+  gap: var(--space-content-gap);
+  max-inline-size: 520px;
+}
+
+.profileForm label + label {
+  margin-block-start: calc(var(--space-stack-gap) - var(--space-content-gap));
+}
+
 .profileContent label {
   font-family: var(--font-family-body);
   font-size: var(--font-size-label);
@@ -91,14 +101,31 @@
 
 /* Form field styling */
 .formField {
+  box-sizing: border-box;
   display: block;
-  width: 280px;
-  max-width: 100%;
+  inline-size: 280px;
+  max-inline-size: 100%;
+  min-block-size: var(--space-8);
+  margin-block-start: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--neutral-500);
+  border-radius: var(--radius-control);
+  background-color: var(--color-background-page);
+  color: var(--color-text-primary);
   font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-body);
+}
+
+.formField:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
 @media (max-width: 480px) {
   .formField {
-    width: 100%;
+    inline-size: 100%;
+    min-block-size: var(--dimension-36);
+    font-size: var(--font-size-body);
   }
 }
