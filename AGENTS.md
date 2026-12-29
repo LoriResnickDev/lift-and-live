@@ -121,3 +121,14 @@ verification results to establish implemented behavior.
 - Obtain separate explicit authorization before creating branches, committing,
   pushing, merging, deploying, activating paid services, changing hosted
   resources, or migrating real user data.
+
+## Command abbreviations
+
+Record future command abbreviations here once the owner agrees to their meaning.
+
+- **`commit and push`** — Stage the files just reviewed, commit them with the
+  agreed message for those changes, and push the current branch to `origin`.
+  If a message has already been agreed for this commit, the command authorizes
+  all three steps. Otherwise, propose the exact commit message and ask the
+  owner to approve it. Wait for approval before staging, committing, or
+  pushing. Approval of the message authorizes all three steps for this request.
