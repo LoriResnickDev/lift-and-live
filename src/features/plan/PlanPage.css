@@ -53,7 +53,7 @@
 }
 
 .planSummary {
-  margin: var(--space-1) 0 var(--space-content-gap);
+  margin: var(--space-1) 0 0;
   font-family: var(--font-family-body);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
@@ -65,8 +65,29 @@
   display: flex;
   justify-content: center;
   align-items: baseline;
-  gap: var(--space-stack-gap);
+  gap: var(--space-inline-gap) var(--space-stack-gap);
   flex-wrap: wrap;
+}
+
+.planEditProfileLink {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  color: var(--color-action-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-body);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.planEditProfileLink:hover {
+  background-color: var(--color-action-secondary);
+  color: var(--color-action-primary-hover);
+}
+
+.planEditProfileLink:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
 .weeklyPlanHeading {
