@@ -41,13 +41,14 @@ This is a selected milestone, not approval to implement every checkbox at once. 
 
 #### Profile, Plan and header follow-ups
 
-- [ ] Change **See your plan** after saving Profile to a link to Plan and decide how prominently to style it. Check that following the link does not submit the form again.
+- [ ] Change **See your plan** after saving Profile to a link to Plan. Try an underlined purple link directly below the save confirmation and remove the redundant **Next step** label in that layout. Bring the confirmation and link closer to the Save and Reset row. Check that following the link does not submit the form again.
 - [ ] Change **Edit profile** on Plan to a link to Profile and decide on its styling alongside the plan summary.
 - [ ] Keep the header's **Profile**, **Plan** and **Dashboard** as route navigation links. Review styling for the current page, hover and keyboard focus, and check the layout at narrow widths.
 - [ ] Decide whether these treatments justify shared link or navigation styles in the design system once they have been tried in the app.
 - [ ] Apply design system typography to Profile, including the page heading, introductory text, field labels and save feedback.
-- [ ] Explore shared form elements or styles for Profile's selects and number input. Review labels, focus and validation as part of that exploration.
-- [ ] Compare the small Save and Reset Buttons on desktop and mobile before deciding whether a smaller shared size is useful. Review the Plan page's missing and invalid profile states for consistent typography and links.
+- [ ] Explore shared form elements or styles for Profile's selects and number input. The native controls look short next to the 36px Buttons. Review field heights and alignment alongside labels, focus and validation.
+- [ ] Keep the 36px small size as the baseline for **Save** and **Reset**. Try a quieter visual treatment for Reset so Save reads as the main form action. Compare on desktop and mobile before deciding whether a smaller shared size is useful.
+- [ ] Review the Plan page's missing and invalid profile states for consistent typography and links.
 
 ## Product vision
 
