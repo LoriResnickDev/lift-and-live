@@ -13,7 +13,7 @@ export function PlanHeader({ profile }: PlanHeaderProps) {
       <h2>Your Plan</h2>
       <div className="planSummaryRow">
         <PlanSummary profile={profile} />
-        <Link to="/profile" className="planEditProfileLink">
+        <Link to="/profile" className="planProfileLink">
           Edit profile
         </Link>
       </div>

@@ -69,7 +69,14 @@
   flex-wrap: wrap;
 }
 
-.planEditProfileLink {
+.planProfileNotice {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-inline-gap);
+  margin-top: var(--space-inline-gap);
+}
+
+.planProfileLink {
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-control);
   color: var(--color-action-primary);
@@ -80,12 +87,12 @@
   text-underline-offset: 0.15em;
 }
 
-.planEditProfileLink:hover {
+.planProfileLink:hover {
   background-color: var(--color-action-secondary);
   color: var(--color-action-primary-hover);
 }
 
-.planEditProfileLink:focus-visible {
+.planProfileLink:focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }

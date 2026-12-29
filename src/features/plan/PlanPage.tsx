@@ -15,23 +15,23 @@ export default function PlanPage() {
 
   const storedPlan = profile ? getOrCreateCurrentPlan(profile).stored : null;
 
-  if (result.kind === "missingProfile") {
-    return (
-      <div>
-        <h2>Your Plan</h2>
-        <p>You haven't completed your profile yet.</p>
-        <Link to="/profile">Go to profile</Link>
-      </div>
-    );
-  }
+  if (result.kind === "missingProfile" || result.kind === "invalidProfile") {
+    const isInvalid = result.kind === "invalidProfile";
 
-  if (result.kind === "invalidProfile") {
     return (
-      <div>
+      <header className="planHeader">
         <h2>Your Plan</h2>
-        <p>Your profile data is invalid: {result.reason}</p>
-        <Link to="/profile">Redo profile</Link>
-      </div>
+        <div className="planProfileNotice">
+          <p className="planSummary">
+            {isInvalid
+              ? "We couldn’t use your saved profile. Review your details and save them again to see your plan."
+              : "You haven't completed your profile yet."}
+          </p>
+          <Link to="/profile" className="planProfileLink">
+            {isInvalid ? "Review profile" : "Go to profile"}
+          </Link>
+        </div>
+      </header>
     );
   }
 
