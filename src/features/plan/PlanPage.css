@@ -5,7 +5,7 @@
 
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
+  gap: var(--space-content-gap);
 }
 
 .sessionCard {
@@ -16,18 +16,21 @@
 .sessionCardInner {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-stack-gap);
 }
 
 .sessionDay {
-  font-weight: 700;
-  font-size: 16px;
-  margin-bottom: 4px;
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-heading);
+  font-size: var(--font-size-label);
+  margin-bottom: var(--space-1);
 }
 
 .sessionDuration {
   white-space: nowrap;
-  opacity: 0.8;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
 }
 
 .sessionBadges {
@@ -62,30 +65,22 @@
   flex-wrap: wrap;
 }
 
-.exerciseList {
-  margin: 8px 0 0 0;
-  padding-left: 18px; /* small indent */
-}
-
-.exerciseItem {
-  margin: 2px 0;
-}
-
 .exerciseChips {
   margin-top: 6px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 8px;
+  gap: 6px var(--space-inline-gap);
 }
 
 .exerciseSection {
-  margin-top: 8px;
+  margin-top: var(--space-stack-gap);
 }
 
 .exerciseSectionLabel {
-  font-size: 11px;
-  font-weight: 600;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-heading);
   color: var(--color-text-secondary);
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
   text-transform: uppercase;
 }
