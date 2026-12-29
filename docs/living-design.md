@@ -50,6 +50,11 @@ This is a selected milestone, not approval to implement every checkbox at once. 
 - [ ] Keep the 36px small size as the baseline for **Save** and **Reset**. Try a quieter visual treatment for Reset so Save reads as the main form action. Compare on desktop and mobile before deciding whether a smaller shared size is useful.
 - [ ] Review the Plan page's missing and invalid profile states for consistent typography and links.
 
+### M3: Release preparation ideas
+
+- [ ] Decide how to introduce Lift & Live to first-time visitors. Options include keeping Profile as the starting page and adding a short paragraph about what the app does, or starting on a dedicated About page.
+- [ ] Explore a shared footer for every app page. Consider a copyright notice, links to safety and privacy information, and a brief exercise safety disclaimer. One candidate is a reminder to consult a doctor or other qualified healthcare professional before beginning a workout plan. Review the wording and placement before release. See [Engineering item B-08](engineering.md#hosting-production-readiness-and-privacy).
+
 ## Product vision
 
 Lift & Live is a home-focused fitness planning web application for adults 40+, with an emphasis on sustainable fitness, healthy aging, and strength, cardio, mobility and recovery. The project also demonstrates accessible, maintainable React and TypeScript engineering.
