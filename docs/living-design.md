@@ -12,9 +12,9 @@
 
 **Codex handoff:** The four planning documents are in the working tree, `AGENTS.md` has been updated with approval, and the current-state notes have been checked against the repository. The documents are ready for owner review. The handoff does not authorize feature implementation.
 
-**Next development task: M2, design system integration.** Inspect SessionCard and propose a small migration using Card, Badge, Chip and appropriate semantic tokens. Verify the actual app first, then obtain approval.
+**Current development milestone: M2, design system integration.** Session cards now use Card, Badge and Chip. The populated Plan header and summary use shared typography and spacing, and Profile Save and Reset use small secondary Buttons. Use the follow-ups below to choose the next slice.
 
-The app already imports the shared design tokens and uses some semantic color tokens. Reusable design system component adoption is still ahead. The public Storybook is complete for its initial scope. DS-17 (replace “older adults” with “adults 40+”) remains queued for the next suitable Storybook update.
+The public Storybook is complete for its initial scope. DS-17 (replace “older adults” with “adults 40+”) remains queued for the next suitable Storybook update.
 
 ## Milestones
 
@@ -38,6 +38,16 @@ The app already imports the shared design tokens and uses some semantic color to
 - [ ] Verify existing functionality, responsive layouts, keyboard behavior, accessible names, focus and contrast. Run relevant checks and record verification limitations.
 
 This is a selected milestone, not approval to implement every checkbox at once. Review each slice with Lori. See [engineering](engineering.md#design-system-adoption) for tracker details.
+
+#### Profile, Plan and header follow-ups
+
+- [ ] Change **See your plan** after saving Profile to a link to Plan and decide how prominently to style it. Check that following the link does not submit the form again.
+- [ ] Change **Edit profile** on Plan to a link to Profile and decide on its styling alongside the plan summary.
+- [ ] Keep the header's **Profile**, **Plan** and **Dashboard** as route navigation links. Review styling for the current page, hover and keyboard focus, and check the layout at narrow widths.
+- [ ] Decide whether these treatments justify shared link or navigation styles in the design system once they have been tried in the app.
+- [ ] Apply design system typography to Profile, including the page heading, introductory text, field labels and save feedback.
+- [ ] Explore shared form elements or styles for Profile's selects and number input. Review labels, focus and validation as part of that exploration.
+- [ ] Compare the small Save and Reset Buttons on desktop and mobile before deciding whether a smaller shared size is useful. Review the Plan page's missing and invalid profile states for consistent typography and links.
 
 ## Product vision
 

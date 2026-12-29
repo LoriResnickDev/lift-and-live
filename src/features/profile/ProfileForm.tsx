@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "../../design-system/components/Button/Button";
 import type { ProfileData, AgeRange, Experience, DaysPerWeek } from "./types";
 import { saveProfile, loadProfile, clearProfile } from "../../lib/storage";
 import { saveCurrentPlanForProfile } from "../plan/planService";
@@ -102,12 +103,12 @@ export default function ProfileForm() {
       </label>
 
       <div style={{ display: "flex", gap: "0.75rem" }}>
-        <button className="buttonSecondary" type="submit">
+        <Button variant="secondary" size="small" type="submit">
           Save
-        </button>
-        <button className="buttonSecondary" type="button" onClick={onReset}>
+        </Button>
+        <Button variant="secondary" size="small" type="button" onClick={onReset}>
           Reset
-        </button>
+        </Button>
       </div>
 
       {status === "saved" && (

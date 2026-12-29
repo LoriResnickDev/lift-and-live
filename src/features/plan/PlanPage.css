@@ -41,28 +41,40 @@
 
 .planHeader {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 }
 
 .planHeader h2 {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
 }
 
 .planSummary {
-  margin-top: 6px;
-  font-size: 16px;
+  margin: var(--space-1) 0 var(--space-content-gap);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   color: var(--color-text-secondary);
 }
 
 .planSummaryRow {
-  margin-top: 8px;
+  margin-top: var(--space-inline-gap);
   display: flex;
   justify-content: center;
   align-items: baseline;
-  gap: 12px;
+  gap: var(--space-stack-gap);
   flex-wrap: wrap;
+}
+
+.weeklyPlanHeading {
+  margin: 0 0 var(--space-content-gap);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
 }
 
 .exerciseChips {

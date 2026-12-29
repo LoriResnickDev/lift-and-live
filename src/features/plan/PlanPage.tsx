@@ -46,7 +46,7 @@ export default function PlanPage() {
     <div>
       <PlanHeader profile={profile} />
 
-      <h3>Weekly Plan</h3>
+      <h3 className="weeklyPlanHeading">Weekly Plan</h3>
       <ul className="sessionsGrid">
         {plan.sessions.map((session, idx) => {
           const sessionTypeLabel = SESSION_TYPE_LABEL[session.sessionType];
