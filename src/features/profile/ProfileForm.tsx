@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { Check } from "lucide-react";
 import { Button } from "../../design-system/components/Button/Button";
 import type { ProfileData, AgeRange, Experience, DaysPerWeek } from "./types";
 import { saveProfile, loadProfile, clearProfile } from "../../lib/storage";
 import { saveCurrentPlanForProfile } from "../plan/planService";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./ProfilePage.css";
 
 const ageRanges: AgeRange[] = ["40-49", "50-59", "60-69", "70+"];
@@ -22,7 +23,6 @@ export default function ProfileForm() {
     return saved ?? defaultData;
   });
   const [status, setStatus] = useState<"idle" | "saved">("idle");
-  const navigate = useNavigate();
 
   function update<K extends keyof ProfileData>(key: K, value: ProfileData[K]) {
     setStatus("idle");
@@ -111,17 +111,20 @@ export default function ProfileForm() {
         </Button>
       </div>
 
-      {status === "saved" && (
-        <div className="saveSuccessBlock">
-          <div className="savedMessage">Saved ✅</div>
-          <div className="nextStepRow">
-            <span className="nextStepLabel">Next step:</span>
-            <button className="buttonPrimary" onClick={() => navigate("/plan")}>
-              See your plan
-            </button>
-          </div>
+      <div>
+        <div className="savedMessage" role="status">
+          {status === "saved" && (
+            <>
+              Saved <Check size="1em" aria-hidden="true" />
+            </>
+          )}
         </div>
-      )}
+        {status === "saved" && (
+          <Link to="/plan" className="profilePlanLink">
+            See your plan
+          </Link>
+        )}
+      </div>
     </form>
   );
 }
