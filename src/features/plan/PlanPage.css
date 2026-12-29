@@ -9,10 +9,8 @@
 }
 
 .sessionCard {
-  list-style: none;
-  border: 1px solid;
-  border-radius: 12px;
-  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .sessionCardInner {
@@ -32,55 +30,10 @@
   opacity: 0.8;
 }
 
-/* Intensity badge */
-.intensityBadge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid;
-  font-size: 12px;
-  line-height: 18px;
-  margin-left: 8px;
-}
-
-/* We keep colors simple and readable */
-.intensityLow {
-  background: #eaf7ea;
-}
-
-.intensityMedium {
-  background: #fff6db;
-}
-
-.intensityHigh {
-  background: #ffe3e3;
-}
-
-.sessionTypeChip {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid;
-  font-size: 12px;
-  line-height: 18px;
-  margin-right: 8px;
-}
-
-/* Optional subtle background variation per type */
-.sessionTypeStrength {
-  background: #e7f0ff;
-}
-
-.sessionTypeCardio {
-  background: #e8f7f0;
-}
-
-.sessionTypeMobility {
-  background: #f3e8ff;
-}
-
-.sessionTypeRecovery {
-  background: #f5f5f5;
+.sessionBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-inline-gap);
 }
 
 .planHeader {
@@ -122,18 +75,7 @@
   margin-top: 6px;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 6px;
-}
-
-.exerciseChip {
-  display: inline-block;
-  padding: 1px 6px;
-  border-radius: 999px;
-  border: 1px solid var(--color-border-medium);
-  background: var(--color-background-subtle);
-  color: var(--color-text-primary);
-  font-size: 12px;
-  line-height: 18px;
+  gap: 6px 8px;
 }
 
 .exerciseSection {
