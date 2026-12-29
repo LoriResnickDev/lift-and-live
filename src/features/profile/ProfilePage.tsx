@@ -4,8 +4,10 @@ export default function ProfilePage() {
   return (
     <div className="profilePageContainer">
       <div className="profileContent">
-        <h2>Welcome to Lift &amp; Live</h2>
-        <p>Tell us a little about you to build a safe, effective weekly plan.</p>
+        <h2 className="profileHeading">
+          Welcome to <span className="profileHeadingName">Lift &amp; Live</span>
+        </h2>
+        <p className="profileIntro">Tell us a little about you to build a safe, effective weekly plan.</p>
         <ProfileForm />
       </div>
     </div>
