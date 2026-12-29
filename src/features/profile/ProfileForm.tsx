@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { Button } from "../../design-system/components/Button/Button";
 import type { ProfileData, AgeRange, Experience, DaysPerWeek } from "./types";
@@ -22,10 +22,22 @@ export default function ProfileForm() {
     const saved = loadProfile<ProfileData>();
     return saved ?? defaultData;
   });
-  const [status, setStatus] = useState<"idle" | "saved">("idle");
+  const [saveCount, setSaveCount] = useState(0);
+  const confirmationRef = useRef<HTMLDivElement>(null);
+  const hasSaved = saveCount > 0;
+
+  useEffect(() => {
+    const confirmation = confirmationRef.current;
+    if (saveCount === 0 || !confirmation) return;
+
+    const overflow = confirmation.getBoundingClientRect().bottom - window.innerHeight;
+    if (overflow > 0) {
+      window.scrollBy({ top: overflow + 8, behavior: "instant" });
+    }
+  }, [saveCount]);
 
   function update<K extends keyof ProfileData>(key: K, value: ProfileData[K]) {
-    setStatus("idle");
+    setSaveCount(0);
     setData((prev) => ({ ...prev, [key]: value }));
   }
 
@@ -33,13 +45,13 @@ export default function ProfileForm() {
     e.preventDefault();
     saveProfile(data);
     saveCurrentPlanForProfile(data);
-    setStatus("saved");
+    setSaveCount((count) => count + 1);
   }
 
   function onReset() {
     clearProfile();
     setData(defaultData);
-    setStatus("idle");
+    setSaveCount(0);
   }
 
   return (
@@ -103,7 +115,7 @@ export default function ProfileForm() {
       </label>
 
       <div style={{ display: "flex", gap: "0.75rem" }}>
-        <Button variant="secondary" size="small" type="submit">
+        <Button variant="primary" size="small" type="submit">
           Save
         </Button>
         <Button variant="secondary" size="small" type="button" onClick={onReset}>
@@ -111,15 +123,15 @@ export default function ProfileForm() {
         </Button>
       </div>
 
-      <div>
+      <div ref={confirmationRef}>
         <div className="savedMessage" role="status">
-          {status === "saved" && (
+          {hasSaved && (
             <>
               Saved <Check size="1em" aria-hidden="true" />
             </>
           )}
         </div>
-        {status === "saved" && (
+        {hasSaved && (
           <Link to="/plan" className="profilePlanLink">
             See your plan
           </Link>
