@@ -10,7 +10,7 @@
 
 ## Start here
 
-**Next step: Review and redeploy Storybook.** M3 release preparation is complete. Publish the design system update first, refresh the app screenshots, then proceed to M4 for the first public app deployment. See the [release checklist](#release-checklist).
+**Next step: Refresh the app README screenshots.** M3 release preparation is complete and Storybook `storybook-v0.2.0` is live. Capture the Profile page and a populated Plan page using sample data, then proceed to M4 for the first public app deployment. See the [release checklist](#release-checklist).
 
 ## Milestones
 
@@ -55,7 +55,7 @@ The first release lets visitors create, view and update a weekly home workout pl
 
 ### Release checklist
 
-1. [ ] Review the current Storybook build in a browser, obtain separate deployment authorization, redeploy it and verify the live update. Check Contextual Link, Keyboard Focus, the Semantic Typography heading comparison, the SessionCard and PlanHeader stories, and the “adults 40+” wording. Update [DS-17 and DS-19](engineering.md#design-system-follow-up) after live verification.
+1. [x] Review, redeploy and verify [Storybook v0.2.0](https://github.com/LoriResnickDev/lift-and-live/tree/storybook-v0.2.0). The release includes Contextual Link, Keyboard Focus, the Semantic Typography heading comparison, the SessionCard and PlanHeader stories, and the “adults 40+” wording. See [DS-17 and DS-19](engineering.md#design-system-follow-up).
 2. [ ] Replace the app README screenshots with current captures of Profile and a populated Plan page using sample data.
 3. [ ] Deploy the app as a separate Cloudflare Worker at `liftandlive.loriresnick.dev` with explicit authorization. Verify HTTPS, direct routes and refresh, plan persistence, mobile layout, keyboard behavior, and live Cloudflare analytics and logging settings.
 4. [ ] After app verification, add the live app link and deployment notes to the app README, record the release results in the Decision Log, and update the portfolio links.

@@ -159,6 +159,15 @@ chose to review and redeploy Storybook first, then refresh the app README's
 Profile and Plan screenshots before deploying the app. Record the results of
 each deployment after live verification. Starter tests can proceed separately.
 
+**December 30 — Storybook v0.2.0 release:** Lori deployed the Storybook build
+from commit `cc6b02a` and verified the new stories on the public site. The
+release includes the Contextual Link and Keyboard Focus stories, the Semantic
+Typography heading comparison, SessionCard and PlanHeader stories, and the
+“adults 40+” wording in the Introduction. The public story index and
+Introduction bundle matched the local build. The annotated tag
+[`storybook-v0.2.0`](https://github.com/LoriResnickDev/lift-and-live/tree/storybook-v0.2.0)
+was pushed to `origin` and verified against the deployed source commit.
+
 ## Session entry format
 
 - Date and selected item(s)

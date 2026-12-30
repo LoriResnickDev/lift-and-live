@@ -31,7 +31,7 @@ Source and configuration checked on December 28, 2026. Previous deployment and m
 | Persistence | LocalStorage helpers, profile storage, plan storage and plan service; legacy onboarding key migration and empty exercise arrays supplied on load for older sessions lacking them. |
 | UI | Reusable SessionCard, PlanHeader and PlanSummary; responsive grid; session/intensity badges; Profile and Plan navigation; purple branding and shared CSS variables; logo at /liftAndLive-logo.png. |
 | Repository | Root application README and separate design system README completed and reviewed. The four planning documents and the revised collaboration instructions are present in the working tree. |
-| Design system | Foundational tokens and Button, IconButton, Badge, Chip and Card. The app uses the shared buttons, session card components, contextual link styles, focus ring and page heading typography. The initial Storybook release is public. Updated examples are built locally and await review and deployment. |
+| Design system | Foundational tokens and Button, IconButton, Badge, Chip and Card. The app uses the shared buttons, session card components, contextual link styles, focus ring and page heading typography. Storybook v0.2.0 is public and includes new shared style and app component examples. |
 | Hosting | `wrangler.storybook.jsonc` configures Cloudflare Workers Static Assets and the Storybook custom domain. Application hosting remains planned under [M4](living-design.md#milestones). |
 
 ### Current stack
@@ -78,11 +78,11 @@ Use existing primitive, semantic and component-scoped tokens intentionally. For 
 | DS-11 | Explore dark theme and visual regression checks | Idea | TBD |
 | DS-15 | Disable irrelevant kind control in fixed primitive/semantic foundation stories; inspect all foundation stories | Idea | TBD |
 | DS-16 | Consider IconButton icon-choice control, Card playground refinements and additional primitives (e.g. Tooltip) driven by app needs | Idea | TBD |
-| DS-17 | Updated the Storybook Introduction Overview to say “adults 40+” and confirmed the wording in the build output. Public redeployment is pending. | In progress | Low |
-| DS-19 | Added fixed SessionCard examples and wide and narrow PlanHeader examples to the Lift & Live section. Confirmed the entries in the build. Browser review and public redeployment are pending. | In progress | TBD |
+| DS-17 | Updated the Storybook Introduction Overview to say “adults 40+” and verified the wording in the public v0.2.0 build. | Done | Low |
+| DS-19 | Published fixed SessionCard examples and wide and narrow PlanHeader examples in the Lift & Live section. Lori verified the new stories on the live site. | Done | TBD |
 
 The existing Storybook has separate Design System and Lift & Live sections.
-App stories live alongside their components. The next deployment also includes
+App stories live alongside their components. The v0.2.0 release also includes
 Contextual Link and Keyboard Focus examples and the comparison of the shared
 24px app heading with the 32px Storybook title.
 
