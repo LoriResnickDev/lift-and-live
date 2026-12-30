@@ -78,6 +78,14 @@ Use existing primitive, semantic and component-scoped tokens intentionally. For 
 | DS-15 | Disable irrelevant kind control in fixed primitive/semantic foundation stories; inspect all foundation stories | Idea | TBD |
 | DS-16 | Consider IconButton icon-choice control, Card playground refinements and additional primitives (e.g. Tooltip) driven by app needs | Idea | TBD |
 | DS-17 | Replace “older adults” with “adults 40+” in Storybook Introduction Overview; check terminology consistency when next editing app or documentation. Rebuild and redeploy with next suitable Storybook update; no behavior change. | Selected (deferred to next Storybook update) | Low |
+| DS-19 | Explore stories for Lift & Live app components. Start with SessionCard using sample data for a typical session and one with several long exercise names. | Idea | TBD |
+
+Start with separate Design System and Lift & Live sections in the existing
+Storybook. Its configuration already discovers story files under `src`, so
+stories can live alongside their app components. They appear locally and are
+included in the next approved Storybook build and redeploy. Consider a separate
+app Storybook if the public design system and app stories need different
+audiences or release schedules.
 
 Compare custom, library-based and hybrid design systems when a product need warrants it. Evaluate ownership, accessibility, consistency, dependencies, maintenance and implementation effort. MUI or selected library components (dialogs, autocomplete, date pickers, tables) are possible options, not a decision to adopt or replace the current design system.
 
@@ -105,10 +113,15 @@ The repository has no configured automated test suite or test script. Storybook 
 
 | ID | Work item | Status | Priority |
 | --- | --- | --- | --- |
-| E-02 | Add unit tests for weekly plan generation, profile validation, exercise selection and storage utilities where appropriate (consider Vitest) | Idea | TBD |
-| E-03 | Add component tests (consider React Testing Library) and end-to-end tests (consider Playwright) for key user journeys | Idea | TBD |
-| E-12 | Add integration tests for feature boundaries and combined behavior, such as profile save → plan generation → persistence → plan display, including error paths | Idea | TBD |
+| E-02 | Add unit tests for weekly plan generation, profile validation, exercise selection and storage utilities where appropriate (consider Vitest). Start by checking that a sample profile produces the requested number of sessions. | Idea | TBD |
+| E-03 | Add component tests (consider React Testing Library) and end-to-end tests (consider Playwright) for key user journeys. Start with a browser test that saves a profile, follows See your plan and verifies the plan persists after refresh. | Idea | TBD |
+| E-12 | Add integration tests for feature boundaries and combined behavior, including error paths. Start by saving a profile, then verifying that the plan service persists a plan that can be loaded again. | Idea | TBD |
 | E-09 | Add GitHub Actions for lint, type checks, testing and build | Idea | TBD |
+
+Use the starter tests as guided practice. Begin with the unit test around the
+initial app release, then add the integration and browser tests in small
+follow-ups. Expand coverage later and agree on tools and dependencies before
+implementation.
 
 | Test type | Candidate scope |
 | --- | --- |
@@ -134,6 +147,7 @@ Manual accessibility checks and Storybook's automated Accessibility panel are al
 | E-08 | Improve mobile responsiveness, typography, contrast, keyboard navigation and focus management | Idea | TBD |
 | E-10 | Review performance, bundle size and monitoring needs | Idea | TBD |
 | E-11 | Explore Next.js only if a real project need justifies migration; evaluate separately before any adoption | Idea | TBD |
+| E-13 | Explore React Native for a future Lift & Live mobile app. Revisit after the responsive web app launches and its core workout features have matured. Start with a small learning prototype to assess what a native app would add. | Idea | TBD |
 
 ## Backend, persistence and deployment
 
