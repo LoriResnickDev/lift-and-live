@@ -65,3 +65,38 @@
 .appMain {
   margin-top: 20px;
 }
+
+.appFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-inline-gap);
+  margin-block-start: var(--space-section-gap);
+  padding-block-start: var(--space-stack-gap);
+  border-block-start: 1px solid var(--color-border-light);
+}
+
+.footerCopyright {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-body);
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-inline-gap);
+}
+
+@media (max-width: 480px) {
+  .appFooter {
+    flex-direction: column-reverse;
+  }
+
+  .footerLinks {
+    justify-content: center;
+  }
+}
