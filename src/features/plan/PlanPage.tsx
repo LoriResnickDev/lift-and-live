@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import contextualLinkStyles from "../../design-system/styles/ContextualLink.module.css";
+import pageHeadingStyles from "../../design-system/styles/PageHeading.module.css";
 import { loadProfile } from "../profile/profileStorage";
 import { PlanHeader } from "./PlanHeader";
 import { SESSION_TYPE_LABEL, INTENSITY_LABEL } from "./planLabels";
@@ -21,7 +22,7 @@ export default function PlanPage() {
 
     return (
       <header className="planHeader">
-        <h2>Your Plan</h2>
+        <h2 className={pageHeadingStyles.pageHeading}>Your Plan</h2>
         <div className="planProfileNotice">
           <p className="planSummary">
             {isInvalid
