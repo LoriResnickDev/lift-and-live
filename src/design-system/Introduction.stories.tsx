@@ -41,7 +41,7 @@ function Introduction() {
           A reusable, accessible component library built with React and TypeScript.
         </p>
         <p className={styles.description}>
-          Developed alongside Lift &amp; Live, a fitness planning application for older adults, the
+          Developed alongside Lift &amp; Live, a fitness planning application for adults 40+, the
           design system is intentionally domain-independent to support reuse across applications.
         </p>
         <ul className={styles.technologies} role="list" aria-label="Technologies">
