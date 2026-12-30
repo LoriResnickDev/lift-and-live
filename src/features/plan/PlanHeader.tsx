@@ -1,3 +1,4 @@
+import contextualLinkStyles from "../../design-system/styles/ContextualLink.module.css";
 import type { ProfileData } from "../profile/types";
 import { PlanSummary } from "./PlanSummary";
 import "./PlanPage.css";
@@ -13,7 +14,7 @@ export function PlanHeader({ profile }: PlanHeaderProps) {
       <h2>Your Plan</h2>
       <div className="planSummaryRow">
         <PlanSummary profile={profile} />
-        <Link to="/profile" className="planProfileLink">
+        <Link to="/profile" className={contextualLinkStyles.link}>
           Edit profile
         </Link>
       </div>

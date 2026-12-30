@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import contextualLinkStyles from "../../design-system/styles/ContextualLink.module.css";
 import { loadProfile } from "../profile/profileStorage";
 import { PlanHeader } from "./PlanHeader";
 import { SESSION_TYPE_LABEL, INTENSITY_LABEL } from "./planLabels";
@@ -27,7 +28,7 @@ export default function PlanPage() {
               ? "We couldn’t use your saved profile. Review your details and save them again to see your plan."
               : "You haven't completed your profile yet."}
           </p>
-          <Link to="/profile" className="planProfileLink">
+          <Link to="/profile" className={contextualLinkStyles.link}>
             {isInvalid ? "Review profile" : "Go to profile"}
           </Link>
         </div>

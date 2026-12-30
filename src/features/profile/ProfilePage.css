@@ -11,25 +11,7 @@
 
 .profilePlanLink {
   display: inline-block;
-  padding: var(--space-1) var(--space-2);
   margin-inline-start: calc(-1 * var(--space-2));
-  border-radius: var(--radius-control);
-  color: var(--color-action-primary);
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-caption);
-  line-height: var(--line-height-body);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-.profilePlanLink:hover {
-  background-color: var(--color-action-secondary);
-  color: var(--color-action-primary-hover);
-}
-
-.profilePlanLink:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
 }
 
 /* Profile page layout */

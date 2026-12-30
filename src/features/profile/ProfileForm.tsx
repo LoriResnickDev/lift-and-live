@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { Button } from "../../design-system/components/Button/Button";
+import contextualLinkStyles from "../../design-system/styles/ContextualLink.module.css";
 import type { ProfileData, AgeRange, Experience, DaysPerWeek } from "./types";
 import { saveProfile, loadProfile, clearProfile } from "../../lib/storage";
 import { saveCurrentPlanForProfile } from "../plan/planService";
@@ -132,7 +133,7 @@ export default function ProfileForm() {
           )}
         </div>
         {hasSaved && (
-          <Link to="/plan" className="profilePlanLink">
+          <Link to="/plan" className={`${contextualLinkStyles.link} profilePlanLink`}>
             See your plan
           </Link>
         )}
