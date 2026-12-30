@@ -1,4 +1,5 @@
 .link {
+  composes: focusRing from "./FocusRing.module.css";
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-control);
   color: var(--color-action-primary);
@@ -12,9 +13,4 @@
 .link:hover {
   background-color: var(--color-action-secondary);
   color: var(--color-action-primary-hover);
-}
-
-.link:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
 }

@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { Button } from "../../design-system/components/Button/Button";
 import contextualLinkStyles from "../../design-system/styles/ContextualLink.module.css";
+import focusStyles from "../../design-system/styles/FocusRing.module.css";
 import type { ProfileData, AgeRange, Experience, DaysPerWeek } from "./types";
 import { saveProfile, loadProfile, clearProfile } from "../../lib/storage";
 import { saveCurrentPlanForProfile } from "../plan/planService";
 import { Link } from "react-router-dom";
 import "./ProfilePage.css";
+
+const formFieldClass = `formField ${focusStyles.focusRing}`;
 
 const ageRanges: AgeRange[] = ["40-49", "50-59", "60-69", "70+"];
 const experiences: Experience[] = ["beginner", "intermediate", "advanced"];
@@ -62,7 +65,7 @@ export default function ProfileForm() {
         <select
           value={data.ageRange}
           onChange={(e) => update("ageRange", e.target.value as AgeRange)}
-          className="formField"
+          className={formFieldClass}
         >
           {ageRanges.map((v) => (
             <option key={v} value={v}>
@@ -77,7 +80,7 @@ export default function ProfileForm() {
         <select
           value={data.experience}
           onChange={(e) => update("experience", e.target.value as Experience)}
-          className="formField"
+          className={formFieldClass}
         >
           {experiences.map((v) => (
             <option key={v} value={v}>
@@ -92,7 +95,7 @@ export default function ProfileForm() {
         <select
           value={data.daysPerWeek}
           onChange={(e) => update("daysPerWeek", Number(e.target.value) as DaysPerWeek)}
-          className="formField"
+          className={formFieldClass}
         >
           <option value={2}>2 days</option>
           <option value={3}>3 days</option>
@@ -111,7 +114,7 @@ export default function ProfileForm() {
           max={90}
           value={data.minutesPerSession}
           onChange={(e) => update("minutesPerSession", Number(e.target.value))}
-          className="formField"
+          className={formFieldClass}
         />
       </label>
 

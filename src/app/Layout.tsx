@@ -1,5 +1,8 @@
 import { NavLink, Outlet } from "react-router-dom";
+import focusStyles from "../design-system/styles/FocusRing.module.css";
 import "./Layout.css";
+
+const navTabClass = `navTab ${focusStyles.focusRing}`;
 
 export default function Layout() {
   return (
@@ -12,21 +15,21 @@ export default function Layout() {
         <nav className="navTabs navTabsCentered">
           <NavLink
             to="/profile"
-            className={({ isActive }) => (isActive ? "navTab navTabActive" : "navTab")}
+            className={({ isActive }) => (isActive ? `${navTabClass} navTabActive` : navTabClass)}
           >
             Profile
           </NavLink>
 
           <NavLink
             to="/plan"
-            className={({ isActive }) => (isActive ? "navTab navTabActive" : "navTab")}
+            className={({ isActive }) => (isActive ? `${navTabClass} navTabActive` : navTabClass)}
           >
             Plan
           </NavLink>
 
           <NavLink
             to="/dashboard"
-            className={({ isActive }) => (isActive ? "navTab navTabActive" : "navTab")}
+            className={({ isActive }) => (isActive ? `${navTabClass} navTabActive` : navTabClass)}
           >
             Dashboard
           </NavLink>
