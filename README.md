@@ -8,7 +8,7 @@ This project serves both as a real product in development and a portfolio projec
 
 ## Status
 
-The application is under active development and has not been publicly deployed. Profile management and weekly plan generation run in the browser, with profiles and plans saved in `localStorage`. The dashboard is a placeholder.
+The application is under active development and has not been publicly deployed. Profile management and weekly plan generation run in the browser, with profiles and plans saved in `localStorage`.
 
 ## Design System
 
@@ -50,7 +50,7 @@ Lift & Live uses a feature-based architecture designed for scalability, maintain
 
 Key architectural principles
 
-- Feature-based organization (`profile`, `plan`, `dashboard`)
+- Feature-based organization (`profile`, `plan`)
 - Clear separation between UI, business logic, and persistence layers
 - Domain-driven TypeScript models for strong type safety
 - Deterministic, testable plan generation independent of UI
@@ -60,7 +60,7 @@ Key architectural principles
 ```text
 src/
   app/             Application shell and routing
-  features/        Profile, plan, and dashboard
+  features/        Profile and plan
   design-system/   Shared tokens, reusable components, and colocated stories
   lib/             Shared utilities and storage helpers
 ```

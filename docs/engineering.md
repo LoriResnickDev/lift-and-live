@@ -29,8 +29,7 @@ Source and configuration checked on December 28, 2026. Previous deployment and m
 | Exercise catalog | Typed exercise IDs, names, categories and equipment; home-friendly strength, core, cardio, mobility and recovery activities. |
 | Exercise selection | Deterministic pools and rotation by session type. Text-only exercise chips beneath a separate Exercises label. |
 | Persistence | LocalStorage helpers, profile storage, plan storage and plan service; legacy onboarding key migration and empty exercise arrays supplied on load for older sessions lacking them. |
-| UI | Reusable SessionCard, PlanHeader and PlanSummary; responsive grid; session/intensity badges; Profile, Plan and Dashboard navigation; purple branding and shared CSS variables; logo at /liftAndLive-logo.png. |
-| Dashboard | Placeholder page. Progress tracking remains exploratory. |
+| UI | Reusable SessionCard, PlanHeader and PlanSummary; responsive grid; session/intensity badges; Profile and Plan navigation; purple branding and shared CSS variables; logo at /liftAndLive-logo.png. |
 | Repository | Root application README and separate design system README completed and reviewed. The four planning documents and the revised collaboration instructions are present in the working tree. |
 | Design system | Foundational tokens and Button, IconButton, Badge, Chip and Card. The app uses the shared buttons, session card components, contextual link styles, focus ring and page heading typography. The initial Storybook release is public. Updated examples are built locally and await review and deployment. |
 | Hosting | `wrangler.storybook.jsonc` configures Cloudflare Workers Static Assets and the Storybook custom domain. Application hosting remains planned under [M4](living-design.md#milestones). |
@@ -44,7 +43,6 @@ React 19, TypeScript, Vite, React Router, CSS Modules and CSS custom properties,
 - `src/app/`: application layout, navigation and routing.
 - `src/features/profile/`: `ProfileForm.tsx`, `ProfilePage.tsx`, `types.ts`, and `profileStorage.ts`.
 - `src/features/plan/`: generation, plan service, persistence, domain types, exercise catalog and UI components.
-- `src/features/dashboard/`: dashboard feature.
 - `src/design-system/`: domain-independent reusable components, tokens and colocated stories; Introduction overview.
 - `src/components/PlaceholderPage.tsx`: application placeholder UI.
 - `src/lib/storage.ts`: shared browser storage helpers and profile key migration.

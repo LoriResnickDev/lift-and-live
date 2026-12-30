@@ -20,7 +20,7 @@ The public Storybook still serves the initial release. The next build includes t
 | --- | --- | --- |
 | M1 — Close out public Storybook | Live custom domain, verified stories and keyboard guidance; two READMEs; update living document; public portfolio links | Done: deployment, verification, documentation and portfolio updates complete |
 | M2 — Adopt design system in Lift & Live | Review existing UI; migrate SessionCard using Card, Badge, Chip; adopt Button/IconButton where appropriate; use tokens; verify responsive layouts and accessibility | Done |
-| M3 — Prepare application release | Polish existing Profile and plan generation, persistence, exercise presentation, branding/navigation and responsive/accessibility behavior; resolve or label unfinished Dashboard; describe scope and limitations, review appropriate safety/privacy information | Selected — next development milestone |
+| M3 — Prepare application release | Polish Profile, plan generation, persistence, exercise presentation, branding/navigation and responsive/accessibility behavior; describe scope and limitations, review appropriate safety/privacy information | Selected — next development milestone |
 | M4 — Deploy initial application | Separate Cloudflare config at liftandlive.loriresnick.dev; verify direct routes, refresh, HTTPS, persistence, mobile and keyboard; document deployment and add portfolio links | Selected, after M3 |
 | M5 — Evolve functionality and engineering | Structured sessions, richer exercise knowledge and preferences, longitudinal tracking and progression, additional components, automated testing, performance, CI/CD, backend and AI exploration as justified | Idea; incremental follow-up releases |
 
@@ -82,7 +82,7 @@ Checked against the repository on December 28, 2026. See Engineering for source 
 - Editable profile and deterministic weekly workout plans; Profile saves generate and persist a plan.
 - Structured home-oriented exercise catalog; strength, cardio, mobility and recovery sessions; exercise labels in responsive session cards.
 - Browser localStorage persistence; no backend or accounts implemented as reported.
-- Dashboard placeholder; progress tracking and multi-week planning remain exploratory.
+- The launch navigation includes Profile and Plan. A future Dashboard for progress tracking remains exploratory under [P-13](product-ideas.md#workout-logging-history-and-progression), as does multi-week planning.
 - Five documented design system components and foundational tokens; public Storybook deployed separately.
 
 See [engineering](engineering.md#current-technical-state) for the detailed technical snapshot.

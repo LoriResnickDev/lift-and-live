@@ -26,13 +26,6 @@ export default function Layout() {
           >
             Plan
           </NavLink>
-
-          <NavLink
-            to="/dashboard"
-            className={({ isActive }) => (isActive ? `${navTabClass} navTabActive` : navTabClass)}
-          >
-            Dashboard
-          </NavLink>
         </nav>
       </header>
 
