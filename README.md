@@ -1,20 +1,18 @@
 # Lift & Live
 
-Lift & Live is a web application that generates personalized strength, cardio, mobility, and recovery plans focused on longevity and sustainable fitness.
-
-The application is designed to help adults 40+ build consistent, joint-friendly exercise routines that improve strength, mobility, and long-term health.
+Lift & Live helps adults 40+ create a weekly home workout plan. Plans can include strength, cardio, mobility, and recovery sessions.
 
 This project serves both as a real product in development and a portfolio project demonstrating modern React architecture, type-safe domain modeling, and scalable frontend design.
 
 ## Status
 
-The application is under active development and has not been publicly deployed. Profile management and weekly plan generation run in the browser, with profiles and plans saved in `localStorage`.
+Release preparation is complete and the application awaits its first public deployment. You can create, view, and update a weekly workout plan. The profile and current plan are saved in the browser you use. Accounts, cross-device syncing, workout logging, and progress tracking are future work.
 
 ## Design System
 
 Lift & Live includes a reusable, domain-independent design system built with React, TypeScript, and CSS Modules. Its foundations, components, and interactive documentation are publicly available in Storybook.
 
-The application already uses shared semantic color tokens. Adoption of reusable components and broader token usage are the next steps.
+The app uses shared design tokens, Button, Card, Badge, and Chip, plus shared styles for contextual links, keyboard focus, and page headings.
 
 - **[Live Storybook](https://liftandlive-storybook.loriresnick.dev)**
 - **[Design system documentation](src/design-system/README.md)**
@@ -29,13 +27,14 @@ The application already uses shared semantic color tokens. Adoption of reusable 
 
 ![Plan Page](docs/plan-page.png)
 
-These screenshots will be updated after design system integration.
+Before the app launches, these screenshots will be replaced with current Profile and populated Plan views using sample data.
 
 ## Features
 
 - Save a training profile with age range, experience, training days per week, and session duration.
 - Generate a deterministic weekly plan with strength, cardio, mobility, and recovery sessions according to the selected schedule.
 - The plan generator selects exercises from a structured catalog. The profile and current plan remain available in browser storage.
+- The shared footer links to exercise safety guidance and privacy information, including how to clear saved data.
 
 ## Tech Stack
 
@@ -83,11 +82,11 @@ Public deployment of the application to Cloudflare is planned. The existing Work
 
 ## Next Steps
 
-1. Integrate the design system into the application.
-2. Polish and verify existing application functionality.
-3. Deploy the initial application to Cloudflare.
+1. Review and redeploy the updated Storybook.
+2. Refresh the Profile and Plan screenshots.
+3. Deploy the app to Cloudflare and verify routing, browser storage, accessibility, and hosting settings on the live site.
 
-See [Living Design](docs/living-design.md) for milestones, current priorities, and links to the planning documents.
+See the [Living Design release checklist](docs/living-design.md#release-checklist) for the full sequence.
 
 ## Future Areas of Exploration
 

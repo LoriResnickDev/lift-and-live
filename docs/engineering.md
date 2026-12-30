@@ -177,7 +177,7 @@ Manual accessibility checks and Storybook's automated Accessibility panel are al
 | --- | --- | --- | --- |
 | B-06 | Decide hosting and deployment pipeline; publish a demo once appropriate | Idea | TBD |
 | B-07 | Add error monitoring and logging without exposing sensitive user information | Idea | TBD |
-| B-08 | Add appropriate exercise safety information, disclaimer, privacy information and data controls before public use | Idea | TBD |
+| B-08 | Added the Safety & Privacy page with exercise safety guidance, privacy information, and instructions for clearing the saved profile and plan from the browser. Verify live Cloudflare analytics and logging settings during M4 before expanding the privacy wording. | In progress | TBD |
 | B-15 | Plan deployment of both frontend and backend, hosted database, HTTPS, environment configuration, secrets, CI/CD, backups and an accessible demo with sample data | Idea | TBD |
 | B-16 | Protect sensitive profile/workout data: consent, minimal collection, access controls, account deletion/export, retention policies and appropriate AI data-sharing boundaries | Idea | TBD |
 | B-17 | Evaluate Cloudflare as a potential platform for frontend, backend, database, domain, CI/CD and AI infrastructure | Idea | TBD |

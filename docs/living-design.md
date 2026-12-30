@@ -4,15 +4,13 @@
 
 **Owner and decision-maker:** Lori Resnick
 
-**Project status:** Design system publicly deployed; application in development and not yet publicly deployed.
+**Project status:** The design system is public. The application has completed release preparation and awaits its first public deployment.
 
 [Live Storybook](https://liftandlive-storybook.loriresnick.dev) · [Application README](../README.md) · [Design system README](../src/design-system/README.md)
 
 ## Start here
 
-**Next development milestone: M3, application release preparation.** M2 is complete. Profile, Plan and header navigation use the design system, including shared contextual link, keyboard focus and page heading styles.
-
-The public Storybook still serves the initial release. The next build includes the “adults 40+” wording, shared style examples, and SessionCard and PlanHeader stories. Browser review and public deployment are pending.
+**Next step: Review and redeploy Storybook.** M3 release preparation is complete. Publish the design system update first, refresh the app screenshots, then proceed to M4 for the first public app deployment. See the [release checklist](#release-checklist).
 
 ## Milestones
 
@@ -20,8 +18,8 @@ The public Storybook still serves the initial release. The next build includes t
 | --- | --- | --- |
 | M1 — Close out public Storybook | Live custom domain, verified stories and keyboard guidance; two READMEs; update living document; public portfolio links | Done: deployment, verification, documentation and portfolio updates complete |
 | M2 — Adopt design system in Lift & Live | Review existing UI; migrate SessionCard using Card, Badge, Chip; adopt Button/IconButton where appropriate; use tokens; verify responsive layouts and accessibility | Done |
-| M3 — Prepare application release | Polish Profile, plan generation, persistence, exercise presentation, branding/navigation and responsive/accessibility behavior; describe scope and limitations, review appropriate safety/privacy information | Selected — next development milestone |
-| M4 — Deploy initial application | Separate Cloudflare config at liftandlive.loriresnick.dev; verify direct routes, refresh, HTTPS, persistence, mobile and keyboard; document deployment and add portfolio links | Selected, after M3 |
+| M3 — Prepare application release | Polish the first visit and navigation, describe release scope, and provide exercise safety and privacy information | Done |
+| M4 — Deploy initial application | Separate Cloudflare config at liftandlive.loriresnick.dev. Verify direct routes, refresh, HTTPS, persistence, mobile, keyboard, and live analytics and logging settings. Document deployment and add portfolio links. | Selected — next development milestone |
 | M5 — Evolve functionality and engineering | Structured sessions, richer exercise knowledge and preferences, longitudinal tracking and progression, additional components, automated testing, performance, CI/CD, backend and AI exploration as justified | Idea; incremental follow-up releases |
 
 **Release scope:** Do not delay initial application deployment for every exploratory feature, database, authentication, AI, multi-week planning or exercise media. Defer the coming-soon page in favor of the working app.
@@ -46,17 +44,23 @@ See [Engineering](engineering.md#design-system-adoption) for tracker details and
 
 Profile form styling and header navigation layout stay local. Shared form controls and inline validation remain future work.
 
-### M3: Release preparation ideas
+### M3: Release preparation outcomes
 
-- [ ] Decide how to introduce Lift & Live to first-time visitors. Options include keeping Profile as the starting page and adding a short paragraph about what the app does, or starting on a dedicated About page.
-- [ ] Explore a shared footer for every app page. Consider a copyright notice, links to safety and privacy information, and a brief exercise safety disclaimer. One candidate is a reminder to consult a doctor or other qualified healthcare professional before beginning a workout plan. Review the wording and placement before release. See [Engineering item B-08](engineering.md#hosting-production-readiness-and-privacy).
+- [x] Keep Profile as the starting page and introduce the weekly home workout planner above the form.
+- [x] Limit launch navigation to Profile and Plan, redirect the root URL to Profile, and provide a branded recovery page for unknown routes.
+- [x] Add a shared footer with a copyright notice and links to the Exercise safety and Privacy sections on one page. Explain how to remove both the saved profile and plan from browser storage. See [Engineering item B-08](engineering.md#hosting-production-readiness-and-privacy).
+- [x] Complete the local browser review for the release changes. The screen-reader announcement for **Saved** remains unverified.
 
-### Around the initial app release
+The first release lets visitors create, view and update a weekly home workout plan. The profile and plan are saved in the current browser. Accounts, cross-device syncing, workout logging and progress tracking remain future work. Confirm Cloudflare analytics and logging settings during M4 before expanding the privacy wording.
 
-- [ ] Review the current Storybook build in a browser, then redeploy with separate authorization. The build includes Contextual Link, Keyboard Focus, the Semantic Typography heading comparison, SessionCard and PlanHeader stories, and the “adults 40+” wording change. See [Engineering items DS-17 and DS-19](engineering.md#design-system-follow-up).
-- [ ] Add simple automated tests as guided learning. Start with a unit test around release, then add one integration test and one browser test in small follow-ups. Save broader coverage for later. See [Engineering items E-02, E-12 and E-03](engineering.md#testing-and-quality).
+### Release checklist
 
-These learning tasks can begin shortly before or after the first app deployment. The app launch can proceed while this work continues.
+1. [ ] Review the current Storybook build in a browser, obtain separate deployment authorization, redeploy it and verify the live update. Check Contextual Link, Keyboard Focus, the Semantic Typography heading comparison, the SessionCard and PlanHeader stories, and the “adults 40+” wording. Update [DS-17 and DS-19](engineering.md#design-system-follow-up) after live verification.
+2. [ ] Replace the app README screenshots with current captures of Profile and a populated Plan page using sample data.
+3. [ ] Deploy the app as a separate Cloudflare Worker at `liftandlive.loriresnick.dev` with explicit authorization. Verify HTTPS, direct routes and refresh, plan persistence, mobile layout, keyboard behavior, and live Cloudflare analytics and logging settings.
+4. [ ] After app verification, add the live app link and deployment notes to the app README, record the release results in the Decision Log, and update the portfolio links.
+
+The screen-reader announcement for **Saved** is still open. Starter automated tests can begin shortly before or after the app deployment as guided learning. Start with a unit test, then add an integration test and a browser test in small follow-ups. See [E-02, E-12 and E-03](engineering.md#testing-and-quality).
 
 ## Product vision
 
@@ -77,7 +81,7 @@ Aim for a real hosted frontend and backend, authenticated accounts, persistent p
 
 ## Current product capabilities
 
-Checked against the repository on December 28, 2026. See Engineering for source paths and implementation details.
+See Engineering for source paths and implementation details.
 
 - Editable profile and deterministic weekly workout plans; Profile saves generate and persist a plan.
 - Structured home-oriented exercise catalog; strength, cardio, mobility and recovery sessions; exercise labels in responsive session cards.

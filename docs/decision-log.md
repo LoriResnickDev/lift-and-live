@@ -145,6 +145,20 @@ announcement remains unverified, and the latest Storybook build still needs a
 browser review. The new stories and “adults 40+” wording are implemented.
 Public Storybook redeployment remains pending as a separate step.
 
+**December 30 — M3 release preparation closeout:** Profile remains the entry
+point and introduces the weekly home workout planner. Launch navigation has
+two destinations, Profile and Plan. The Dashboard placeholder was removed,
+and progress tracking remains in Product Ideas (P-13). The root URL redirects
+to Profile, and unknown routes show a recovery page. A shared footer links to
+Exercise safety and Privacy on one page and includes the 2026 copyright
+notice. The owner reported completing the local browser check. Lint, production
+build and diff checks passed for the app changes. The **Saved** screen-reader
+announcement remains unverified. M4 covers the first public app deployment
+and verification of Cloudflare analytics and logging settings. The owner
+chose to review and redeploy Storybook first, then refresh the app README's
+Profile and Plan screenshots before deploying the app. Record the results of
+each deployment after live verification. Starter tests can proceed separately.
+
 ## Session entry format
 
 - Date and selected item(s)
