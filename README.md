@@ -27,8 +27,6 @@ The app uses shared design tokens, Button, Card, Badge, and Chip, plus shared st
 
 ![Plan Page](docs/plan-page.png)
 
-Before the app launches, these screenshots will be replaced with current Profile and populated Plan views using sample data.
-
 ## Features
 
 - Save a training profile with age range, experience, training days per week, and session duration.
