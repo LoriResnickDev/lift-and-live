@@ -9,8 +9,9 @@ export default function ProfilePage() {
           Welcome to <span className="profileHeadingName">Lift &amp; Live</span>
         </h2>
         <p className="profileIntro">
-          Lift &amp; Live helps adults 40+ create a weekly workout plan for home. Tell us your
-          experience level and how much time you have, then save your profile to see your plan.
+          Build a weekly home workout plan for adults 40+, with sessions that can include strength,
+          cardio, mobility, and recovery. Set your experience level and schedule, then save your
+          profile to see your plan.
         </p>
         <ProfileForm />
       </div>
