@@ -32,7 +32,7 @@ Source and configuration checked on December 28, 2026. Previous deployment and m
 | UI | Reusable SessionCard, PlanHeader and PlanSummary; responsive grid; session/intensity badges; Profile, Plan and Dashboard navigation; purple branding and shared CSS variables; logo at /liftAndLive-logo.png. |
 | Dashboard | Placeholder page. Progress tracking remains exploratory. |
 | Repository | Root application README and separate design system README completed and reviewed. The four planning documents and the revised collaboration instructions are present in the working tree. |
-| Design system | Foundational color, typography, spacing, radii and dimension tokens; Button, IconButton, Badge, Chip and Card; Storybook Overview, foundation stories and component examples/prop docs. Publicly deployed. Application adoption remains next. |
+| Design system | Foundational tokens and Button, IconButton, Badge, Chip and Card. The app uses the shared buttons, session card components, contextual link styles, focus ring and page heading typography. The initial Storybook release is public. Updated examples are built locally and await review and deployment. |
 | Hosting | `wrangler.storybook.jsonc` configures Cloudflare Workers Static Assets and the Storybook custom domain. Application hosting remains planned under [M4](living-design.md#milestones). |
 
 ### Current stack
@@ -56,13 +56,16 @@ The [design system README](../src/design-system/README.md) is authoritative docu
 
 ## Design system adoption
 
-M2 is the next development milestone. Start with SessionCard. Integrate components where appropriate rather than forcing use of every component.
+M2 is complete. Profile and Plan share contextual link and page heading
+styles. Header links, Profile fields, contextual links and the Button base
+use the shared keyboard focus ring. Profile control layout, header navigation
+styling and exercise chip spacing remain feature-specific.
 
 | ID | Work item | Status | Priority |
 | --- | --- | --- | --- |
-| DS-14 | Adopt Card, Badge, Chip and design tokens in SessionCard and other app consumers | Selected | High |
-| DS-06 | Adopt shared Button in actual pages; avoid duplicating CSS | Selected | High |
-| DS-18 | Identify app actions suited to IconButton and adopt it where icon-only interaction is appropriate; preserve accessible names and keyboard behavior | Selected | TBD |
+| DS-14 | Adopted Card, Badge, Chip and design tokens in SessionCard and reviewed other app consumers | Done | High |
+| DS-06 | Adopted small primary Save and secondary Reset Buttons in Profile. Removed unused legacy button CSS. Navigation uses links. | Done | High |
+| DS-18 | Reviewed app actions for IconButton. No current action warranted an icon-only control. | Done | TBD |
 
 Use existing primitive, semantic and component-scoped tokens intentionally. For consumer styling, prefer semantic tokens with an appropriate role; avoid coupling unrelated roles. Keep feature-specific UI outside the domain-independent library. Replace old styles only after behavior and appearance are verified. See the [M2 checklist](living-design.md#m2-integration-checklist).
 
@@ -77,17 +80,20 @@ Use existing primitive, semantic and component-scoped tokens intentionally. For 
 | DS-11 | Explore dark theme and visual regression checks | Idea | TBD |
 | DS-15 | Disable irrelevant kind control in fixed primitive/semantic foundation stories; inspect all foundation stories | Idea | TBD |
 | DS-16 | Consider IconButton icon-choice control, Card playground refinements and additional primitives (e.g. Tooltip) driven by app needs | Idea | TBD |
-| DS-17 | Replace “older adults” with “adults 40+” in Storybook Introduction Overview; check terminology consistency when next editing app or documentation. Rebuild and redeploy with next suitable Storybook update; no behavior change. | Selected (deferred to next Storybook update) | Low |
-| DS-19 | Explore stories for Lift & Live app components. Start with SessionCard using sample data for a typical session and one with several long exercise names. | Idea | TBD |
+| DS-17 | Updated the Storybook Introduction Overview to say “adults 40+” and confirmed the wording in the build output. Public redeployment is pending. | In progress | Low |
+| DS-19 | Added fixed SessionCard examples and wide and narrow PlanHeader examples to the Lift & Live section. Confirmed the entries in the build. Browser review and public redeployment are pending. | In progress | TBD |
 
-Start with separate Design System and Lift & Live sections in the existing
-Storybook. Its configuration already discovers story files under `src`, so
-stories can live alongside their app components. They appear locally and are
-included in the next approved Storybook build and redeploy. Consider a separate
-app Storybook if the public design system and app stories need different
-audiences or release schedules.
+The existing Storybook has separate Design System and Lift & Live sections.
+App stories live alongside their components. The next deployment also includes
+Contextual Link and Keyboard Focus examples and the comparison of the shared
+24px app heading with the 32px Storybook title.
 
 Compare custom, library-based and hybrid design systems when a product need warrants it. Evaluate ownership, accessibility, consistency, dependencies, maintenance and implementation effort. MUI or selected library components (dialogs, autocomplete, date pickers, tables) are possible options, not a decision to adopt or replace the current design system.
+
+For DS-08, explore a persistent inline error below Profile's minutes field as
+part of future form design work. Try “Enter a whole number from 10 to 90.” Review
+an accessible field association and error styling, and preserve the existing
+validation rules. The browser's validation popup is acceptable for M2.
 
 ### Design and accessibility findings (historical; verify)
 

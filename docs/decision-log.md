@@ -132,6 +132,19 @@ Official references:
 
 **Handoff repository review:** The four planning documents are in the working tree and the collaboration guidance in `AGENTS.md` was updated with approval. See [Engineering](engineering.md#current-technical-state) for the verified implementation details. M2 remains selected and has not started. This review did not repeat the historical runtime, accessibility, deployment, or dependency audit checks.
 
+**December 30 — M2 design system integration closeout:** Profile adopted shared
+Save and Reset Buttons, Plan session cards adopted Card, Badge and Chip, and
+header navigation kept its route links. The app now shares contextual link,
+keyboard focus and page heading styles. Legacy button CSS was removed.
+No app action warranted IconButton. Form controls and navigation layout remain
+local. The owner completed the desktop verification checklist except for the
+**Saved** screen-reader announcement, reviewed mobile layouts and
+interactions, and confirmed the populated Plan grid at 320px. Lint, app build,
+Storybook build and diff checks passed for the applicable changes. The save
+announcement remains unverified, and the latest Storybook build still needs a
+browser review. The new stories and “adults 40+” wording are implemented.
+Public Storybook redeployment remains pending as a separate step.
+
 ## Session entry format
 
 - Date and selected item(s)

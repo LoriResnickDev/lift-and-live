@@ -1,6 +1,6 @@
 # Lift & Live | Living Design
 
-**Last updated:** December 28, 2026
+**Last updated:** December 30, 2026
 
 **Owner and decision-maker:** Lori Resnick
 
@@ -10,19 +10,17 @@
 
 ## Start here
 
-**Codex handoff:** The four planning documents are in the working tree, `AGENTS.md` has been updated with approval, and the current-state notes have been checked against the repository. The documents are ready for owner review. The handoff does not authorize feature implementation.
+**Next development milestone: M3, application release preparation.** M2 is complete. Profile, Plan and header navigation use the design system, including shared contextual link, keyboard focus and page heading styles.
 
-**Current development milestone: M2, design system integration.** Session cards now use Card, Badge and Chip. The populated Plan header and summary use shared typography and spacing, and Profile Save and Reset use small secondary Buttons. Use the follow-ups below to choose the next slice.
-
-The public Storybook is complete for its initial scope. DS-17 (replace “older adults” with “adults 40+”) remains queued for the next suitable Storybook update.
+The public Storybook still serves the initial release. The next build includes the “adults 40+” wording, shared style examples, and SessionCard and PlanHeader stories. Browser review and public deployment are pending.
 
 ## Milestones
 
 | Milestone | Scope and exit criteria | Status |
 | --- | --- | --- |
 | M1 — Close out public Storybook | Live custom domain, verified stories and keyboard guidance; two READMEs; update living document; public portfolio links | Done: deployment, verification, documentation and portfolio updates complete |
-| M2 — Adopt design system in Lift & Live | Review existing UI; migrate SessionCard using Card, Badge, Chip; adopt Button/IconButton where appropriate; use tokens; verify responsive layouts and accessibility | Selected — next development milestone |
-| M3 — Prepare application release | Polish existing Profile and plan generation, persistence, exercise presentation, branding/navigation and responsive/accessibility behavior; resolve or label unfinished Dashboard; describe scope and limitations, review appropriate safety/privacy information | Selected, after M2 |
+| M2 — Adopt design system in Lift & Live | Review existing UI; migrate SessionCard using Card, Badge, Chip; adopt Button/IconButton where appropriate; use tokens; verify responsive layouts and accessibility | Done |
+| M3 — Prepare application release | Polish existing Profile and plan generation, persistence, exercise presentation, branding/navigation and responsive/accessibility behavior; resolve or label unfinished Dashboard; describe scope and limitations, review appropriate safety/privacy information | Selected — next development milestone |
 | M4 — Deploy initial application | Separate Cloudflare config at liftandlive.loriresnick.dev; verify direct routes, refresh, HTTPS, persistence, mobile and keyboard; document deployment and add portfolio links | Selected, after M3 |
 | M5 — Evolve functionality and engineering | Structured sessions, richer exercise knowledge and preferences, longitudinal tracking and progression, additional components, automated testing, performance, CI/CD, backend and AI exploration as justified | Idea; incremental follow-up releases |
 
@@ -30,29 +28,23 @@ The public Storybook is complete for its initial scope. DS-17 (replace “older 
 
 ### M2: Integration checklist
 
-- [ ] Review existing components, CSS and token usage.
-- [ ] Integrate Card, Badge and Chip into SessionCard, then other appropriate consumers (DS-14).
-- [ ] Replace existing app buttons with Button as appropriate (DS-06).
-- [ ] Identify appropriate icon-only actions and integrate IconButton where it improves usability (DS-18).
-- [ ] Adopt suitable semantic typography, spacing, radii and sizing tokens; remove redundant CSS only after migration.
-- [ ] Verify existing functionality, responsive layouts, keyboard behavior, accessible names, focus and contrast. Run relevant checks and record verification limitations.
+- [x] Review existing components, CSS and token usage.
+- [x] Integrate Card, Badge and Chip into SessionCard and review other consumers (DS-14).
+- [x] Use shared Buttons for Profile Save and Reset, with primary and secondary emphasis respectively. Remove the unused legacy button CSS (DS-06).
+- [x] Review IconButton adoption. No current action warranted an icon-only control (DS-18).
+- [x] Adopt shared typography and spacing tokens where appropriate. Extract contextual link, focus ring and page heading styles for reuse.
+- [x] Complete the manual verification pass for M2. Lori completed the desktop checklist except for the save announcement and reviewed mobile layouts and interactions. The screen-reader announcement for **Saved** remains unverified.
 
-This is a selected milestone, not approval to implement every checkbox at once. Review each slice with Lori. See [engineering](engineering.md#design-system-adoption) for tracker details.
+See [Engineering](engineering.md#design-system-adoption) for tracker details and the [Decision Log](decision-log.md#dated-decisions) for verification history.
 
-#### Profile, Plan and header follow-ups
+#### Profile, Plan and header outcomes
 
-- [ ] Change **See your plan** after saving Profile to a link to Plan. Try an underlined purple link directly below the save confirmation and remove the redundant **Next step** label in that layout. Bring the confirmation and link closer to the Save and Reset row. Check that following the link does not submit the form again.
-- [ ] Change **Edit profile** on Plan to a link to Profile and decide on its styling alongside the plan summary.
-- [ ] Keep the header's **Profile**, **Plan** and **Dashboard** as route navigation links. Review styling for the current page, hover and keyboard focus, and check the layout at narrow widths.
-- [ ] Apply design system typography to Profile, including the page heading, introductory text, field labels and save feedback.
-- [ ] Explore shared form elements or styles for Profile's selects and number input. The native controls look short next to the 36px Buttons. Review field heights and alignment alongside labels, focus and validation.
-- [ ] Keep the 36px small size as the baseline for **Save** and **Reset**. Try a quieter visual treatment for Reset so Save reads as the main form action. Compare on desktop and mobile before deciding whether a smaller shared size is useful.
-- [ ] Review the Plan page's missing and invalid profile states for consistent typography and links.
+- [x] Use contextual links for **See your plan**, **Edit profile**, and the Plan recovery actions. Group the save confirmation and plan link and reveal them when they fall below the viewport.
+- [x] Style header route links for current-page, hover and keyboard focus states. Allow wrapping at narrow widths.
+- [x] Apply design system typography to Profile, align and size the native fields, and keep Save and Reset at the 36px small size.
+- [x] Bring the missing and invalid profile views into line with the populated Plan page.
 
-#### Design system review after app integration
-
-- [ ] Once app integration and styling consistency work are complete, review the patterns used in the app. Decide which, if any, belong in the shared design system, including link, navigation and form styles.
-- [ ] In the next design system pass, make the queued Storybook wording change from “older adults” to “adults 40+” (DS-17) alongside any approved additions or refinements. Build and verify Storybook, then redeploy it with separate authorization.
+Profile form styling and header navigation layout stay local. Shared form controls and inline validation remain future work.
 
 ### M3: Release preparation ideas
 
@@ -61,7 +53,7 @@ This is a selected milestone, not approval to implement every checkbox at once. 
 
 ### Around the initial app release
 
-- [ ] Write a first Storybook story for a Lift & Live app component. Start with SessionCard and review it in a separate Lift & Live section of the existing Storybook. See [Engineering item DS-19](engineering.md#design-system-follow-up).
+- [ ] Review the current Storybook build in a browser, then redeploy with separate authorization. The build includes Contextual Link, Keyboard Focus, the Semantic Typography heading comparison, SessionCard and PlanHeader stories, and the “adults 40+” wording change. See [Engineering items DS-17 and DS-19](engineering.md#design-system-follow-up).
 - [ ] Add simple automated tests as guided learning. Start with a unit test around release, then add one integration test and one browser test in small follow-ups. Save broader coverage for later. See [Engineering items E-02, E-12 and E-03](engineering.md#testing-and-quality).
 
 These learning tasks can begin shortly before or after the first app deployment. The app launch can proceed while this work continues.
