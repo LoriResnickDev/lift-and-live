@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview";
+import pageHeadingStyles from "../styles/PageHeading.module.css";
 import styles from "./TokenStories.module.css";
 import { getTokenGroups, getTokenValue } from "./tokenStoryData";
 
@@ -24,6 +25,41 @@ function TypographySamples({ kind }: { kind: "primitive" | "semantic" }) {
       <h2 className={styles.title}>
         {kind === "primitive" ? "Primitive Typography" : "Semantic Typography"}
       </h2>
+      {kind === "semantic" && (
+        <section>
+          <h3 className={styles.groupTitle}>Heading styles</h3>
+          <ul className={styles.grid}>
+            <li className={styles.card}>
+              <span>Page heading (24px)</span>
+              <p className={pageHeadingStyles.pageHeading} style={{ margin: "var(--space-0)" }}>
+                Your Plan
+              </p>
+              <span>
+                Used on Profile and Plan. Apply the shared <code>pageHeading</code> class for
+                font family, size, weight, and line height.
+              </span>
+            </li>
+            <li className={styles.card}>
+              <span>Page title (32px)</span>
+              <p
+                style={{
+                  margin: "var(--space-0)",
+                  fontFamily: "var(--font-family-heading)",
+                  fontSize: "var(--font-size-page-title)",
+                  fontWeight: "var(--font-weight-heading)",
+                  lineHeight: "var(--line-height-heading)",
+                }}
+              >
+                Your Plan
+              </p>
+              <span>
+                Used for Storybook Foundations titles. <code>--font-size-page-title</code> sets
+                the size.
+              </span>
+            </li>
+          </ul>
+        </section>
+      )}
       {typographyGroups.map(({ heading, prefix, property }) => {
         const tokens = getTokenGroups(kind, (name) => name.startsWith(prefix)).flatMap(
           (group) => group.tokens
