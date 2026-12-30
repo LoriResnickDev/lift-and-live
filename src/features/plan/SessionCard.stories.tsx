@@ -16,6 +16,7 @@ const meta = preview.meta({
   },
   parameters: {
     controls: { disable: true },
+    actions: { disable: true },
     docs: {
       description: {
         component:
