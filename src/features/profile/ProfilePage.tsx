@@ -8,7 +8,10 @@ export default function ProfilePage() {
         <h2 className={pageHeadingStyles.pageHeading}>
           Welcome to <span className="profileHeadingName">Lift &amp; Live</span>
         </h2>
-        <p className="profileIntro">Tell us a little about you to build a safe, effective weekly plan.</p>
+        <p className="profileIntro">
+          Lift &amp; Live helps adults 40+ create a weekly workout plan for home. Tell us your
+          experience level and how much time you have, then save your profile to see your plan.
+        </p>
         <ProfileForm />
       </div>
     </div>
