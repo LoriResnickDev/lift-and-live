@@ -1,12 +1,14 @@
 # Lift & Live
 
+**[Open Lift & Live](https://liftandlive.loriresnick.dev)**
+
 Lift & Live helps adults 40+ create a weekly home workout plan. Plans can include strength, cardio, mobility, and recovery sessions.
 
 This project serves both as a real product in development and a portfolio project demonstrating modern React architecture, type-safe domain modeling, and scalable frontend design.
 
 ## Status
 
-Release preparation is complete and the application awaits its first public deployment. You can create, view, and update a weekly workout plan. The profile and current plan are saved in the browser you use. Accounts, cross-device syncing, workout logging, and progress tracking are future work.
+The first public release is [app-v1.0.0](https://github.com/LoriResnickDev/lift-and-live/tree/app-v1.0.0). You can create, view, and update a weekly workout plan. The profile and current plan are saved in the browser you use. Accounts, cross-device syncing, workout logging, and progress tracking are future work.
 
 ## Design System
 
@@ -76,15 +78,18 @@ Use Node.js 22.19 or later and npm 10 or later for the repository toolchain. Run
 
 ## Cloudflare deployment
 
-Public deployment of the application to Cloudflare is planned. The existing Workers Static Assets configuration deploys the design system’s Storybook. Its deployment and verification instructions are in the [design system README](src/design-system/README.md#cloudflare-deployment).
+The app uses Cloudflare Workers Static Assets. [`wrangler.app.jsonc`](wrangler.app.jsonc) serves the Vite build from `dist/` at `liftandlive.loriresnick.dev`. Cloudflare serves the app shell for direct navigation to routes handled by React Router.
 
-## Next Steps
+Run these commands from the repository root using the installed Wrangler version. Authenticate with the Cloudflare account that manages the app domain before publishing.
 
-1. Review and redeploy the updated Storybook.
-2. Refresh the Profile and Plan screenshots.
-3. Deploy the app to Cloudflare and verify routing, browser storage, accessibility, and hosting settings on the live site.
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Build the app into `dist/`. |
+| `npx --no-install wrangler dev --config wrangler.app.jsonc` | Preview the built app locally using the Worker configuration. |
+| `npx --no-install wrangler deploy --config wrangler.app.jsonc --dry-run` | Validate the deployment without publishing. |
+| `npx --no-install wrangler deploy --config wrangler.app.jsonc` | Publish the app build. |
 
-See the [Living Design release checklist](docs/living-design.md#release-checklist) for the full sequence.
+After publishing, check the root redirect, direct routes and refresh, saved-plan persistence, and the Safety & Privacy and page-not-found links on the live site. See the [Living Design release checklist](docs/living-design.md#release-checklist) for the remaining launch checks. Storybook has its own [deployment instructions](src/design-system/README.md#cloudflare-deployment).
 
 ## Future Areas of Exploration
 

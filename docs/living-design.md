@@ -4,13 +4,13 @@
 
 **Owner and decision-maker:** Lori Resnick
 
-**Project status:** The design system is public. The application has completed release preparation and awaits its first public deployment.
+**Project status:** The app is live at [Lift & Live](https://liftandlive.loriresnick.dev) as [app-v1.0.0](https://github.com/LoriResnickDev/lift-and-live/tree/app-v1.0.0). The design system is public as Storybook v0.2.0.
 
 [Live Storybook](https://liftandlive-storybook.loriresnick.dev) · [Application README](../README.md) · [Design system README](../src/design-system/README.md)
 
 ## Start here
 
-**Next step: Refresh the app README screenshots.** M3 release preparation is complete and Storybook `storybook-v0.2.0` is live. Capture the Profile page and a populated Plan page using sample data, then proceed to M4 for the first public app deployment. See the [release checklist](#release-checklist).
+**Next step: Complete the M4 launch checks.** The app is public and the core live browser checks passed. Finish the remaining checks and update the portfolio links. See the [release checklist](#release-checklist).
 
 ## Milestones
 
@@ -19,7 +19,7 @@
 | M1 — Close out public Storybook | Live custom domain, verified stories and keyboard guidance; two READMEs; update living document; public portfolio links | Done: deployment, verification, documentation and portfolio updates complete |
 | M2 — Adopt design system in Lift & Live | Review existing UI; migrate SessionCard using Card, Badge, Chip; adopt Button/IconButton where appropriate; use tokens; verify responsive layouts and accessibility | Done |
 | M3 — Prepare application release | Polish the first visit and navigation, describe release scope, and provide exercise safety and privacy information | Done |
-| M4 — Deploy initial application | Separate Cloudflare config at liftandlive.loriresnick.dev. Verify direct routes, refresh, HTTPS, persistence, mobile, keyboard, and live analytics and logging settings. Document deployment and add portfolio links. | Selected — next development milestone |
+| M4 — Deploy initial application | Publish the app on its own Cloudflare Worker. Verify the live site, document deployment, and add portfolio links. | In progress — app live and tagged, closeout pending |
 | M5 — Evolve functionality and engineering | Structured sessions, richer exercise knowledge and preferences, longitudinal tracking and progression, additional components, automated testing, performance, CI/CD, backend and AI exploration as justified | Idea; incremental follow-up releases |
 
 **Release scope:** Do not delay initial application deployment for every exploratory feature, database, authentication, AI, multi-week planning or exercise media. Defer the coming-soon page in favor of the working app.
@@ -56,10 +56,12 @@ The first release lets visitors create, view and update a weekly home workout pl
 ### Release checklist
 
 1. [x] Review, redeploy and verify [Storybook v0.2.0](https://github.com/LoriResnickDev/lift-and-live/tree/storybook-v0.2.0). The release includes Contextual Link, Keyboard Focus, the Semantic Typography heading comparison, the SessionCard and PlanHeader stories, and the “adults 40+” wording. See [DS-17 and DS-19](engineering.md#design-system-follow-up).
-2. [ ] Replace the app README screenshots with current captures of Profile and a populated Plan page using sample data.
-3. [ ] Deploy the app as a separate Cloudflare Worker at `liftandlive.loriresnick.dev` with explicit authorization. Verify HTTPS, direct routes and refresh, plan persistence, mobile layout, keyboard behavior, and live Cloudflare analytics and logging settings.
-4. [ ] After app verification, create an annotated Git tag on the exact deployed commit and push the tag with explicit authorization. Use a separate `app-v` prefix for app releases and confirm the version before tagging.
-5. [ ] Add the live app link and deployment notes to the app README, record the release tag and verification results in the Decision Log, and update the portfolio links.
+2. [x] Replace the app README screenshots with current captures of Profile and a populated Plan page.
+3. [x] Deploy the app at [liftandlive.loriresnick.dev](https://liftandlive.loriresnick.dev) as a separate Cloudflare Worker. Lori verified the root redirect, saved-plan persistence after refresh, the Safety & Privacy footer links, and the custom page-not-found screen.
+4. [x] Create and push the annotated [app-v1.0.0](https://github.com/LoriResnickDev/lift-and-live/tree/app-v1.0.0) tag on deployed commit `516de20`.
+5. [x] Add the live app link and deployment notes to the app README and record the release in the Decision Log.
+6. [ ] Finish the remaining live checks for direct routes and refresh, mobile layout, keyboard behavior, and Cloudflare analytics and logging.
+7. [ ] Add the live app link to the portfolio.
 
 The screen-reader announcement for **Saved** is still open. Starter automated tests can begin shortly before or after the app deployment as guided learning. Start with a unit test, then add an integration test and a browser test in small follow-ups. See [E-02, E-12 and E-03](engineering.md#testing-and-quality).
 

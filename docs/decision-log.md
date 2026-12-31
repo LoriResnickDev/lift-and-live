@@ -168,6 +168,20 @@ Introduction bundle matched the local build. The annotated tag
 [`storybook-v0.2.0`](https://github.com/LoriResnickDev/lift-and-live/tree/storybook-v0.2.0)
 was pushed to `origin` and verified against the deployed source commit.
 
+**December 30 — Lift & Live app v1.0.0 release:** Lori deployed commit
+`516de20` to [liftandlive.loriresnick.dev](https://liftandlive.loriresnick.dev)
+using the separate Cloudflare Workers Static Assets configuration in
+`wrangler.app.jsonc`. The release includes Profile and Plan, a shared
+Safety & Privacy footer, and a custom page-not-found screen. Lint, the
+production build and the Wrangler dry run passed. Lori verified the root
+redirect, saved-plan persistence after refresh, the Safety & Privacy footer
+links, and the custom page-not-found screen on the live site. The annotated
+[`app-v1.0.0`](https://github.com/LoriResnickDev/lift-and-live/tree/app-v1.0.0)
+tag was pushed and verified against commit `516de20`. The remaining live
+checks and portfolio link update are tracked in the
+[release checklist](living-design.md#release-checklist). The **Saved**
+screen-reader announcement remains unverified.
+
 ## Session entry format
 
 - Date and selected item(s)

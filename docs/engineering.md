@@ -32,7 +32,7 @@ Source and configuration checked on December 28, 2026. Previous deployment and m
 | UI | Reusable SessionCard, PlanHeader and PlanSummary; responsive grid; session/intensity badges; Profile and Plan navigation; purple branding and shared CSS variables; logo at /liftAndLive-logo.png. |
 | Repository | Root application README and separate design system README completed and reviewed. The four planning documents and the revised collaboration instructions are present in the working tree. |
 | Design system | Foundational tokens and Button, IconButton, Badge, Chip and Card. The app uses the shared buttons, session card components, contextual link styles, focus ring and page heading typography. Storybook v0.2.0 is public and includes new shared style and app component examples. |
-| Hosting | `wrangler.storybook.jsonc` configures Cloudflare Workers Static Assets and the Storybook custom domain. Application hosting remains planned under [M4](living-design.md#milestones). |
+| Hosting | The app and Storybook are public on separate Cloudflare Workers Static Assets deployments. `wrangler.app.jsonc` serves `dist/` at `liftandlive.loriresnick.dev` with SPA fallback for React Router. `wrangler.storybook.jsonc` serves `storybook-static/` on the Storybook hostname. |
 
 ### Current stack
 
@@ -177,13 +177,13 @@ Manual accessibility checks and Storybook's automated Accessibility panel are al
 | --- | --- | --- | --- |
 | B-06 | Decide hosting and deployment pipeline; publish a demo once appropriate | Idea | TBD |
 | B-07 | Add error monitoring and logging without exposing sensitive user information | Idea | TBD |
-| B-08 | Added the Safety & Privacy page with exercise safety guidance, privacy information, and instructions for clearing the saved profile and plan from the browser. Verify live Cloudflare analytics and logging settings during M4 before expanding the privacy wording. | In progress | TBD |
+| B-08 | The live Safety & Privacy page includes exercise safety guidance, privacy information, and instructions for clearing the saved profile and plan from the browser. Verify Cloudflare Web Analytics, Workers Logs and any zone-level request-log exports before expanding the privacy wording. | In progress | TBD |
 | B-15 | Plan deployment of both frontend and backend, hosted database, HTTPS, environment configuration, secrets, CI/CD, backups and an accessible demo with sample data | Idea | TBD |
 | B-16 | Protect sensitive profile/workout data: consent, minimal collection, access controls, account deletion/export, retention policies and appropriate AI data-sharing boundaries | Idea | TBD |
 | B-17 | Evaluate Cloudflare as a potential platform for frontend, backend, database, domain, CI/CD and AI infrastructure | Idea | TBD |
-| B-18 | Deploy the frontend independently of backend development when ready; Storybook publication was completed independently (DS-13) | Idea | TBD |
+| B-18 | First public frontend shipped as app-v1.0.0 independently of backend development and the public Storybook (DS-13). | Done | TBD |
 
-The initial app deployment is separate from backend work. Cloudflare is the selected direction for [M4](living-design.md#milestones). B-06 retains broader hosting and pipeline questions, and B-18 covers deploying the frontend independently. Use the existing Cloudflare documentation in the [design system README](../src/design-system/README.md) for Storybook. No credentials belong in source control or logs; never activate paid services, deploy or migrate real user data without authorization. For condition-aware planning and fitness information see [product safety considerations](product-ideas.md#preferences-constraints-and-eligibility).
+The initial app is live on Cloudflare Workers Static Assets. See the [app deployment instructions](../README.md#cloudflare-deployment) and the [remaining M4 checks](living-design.md#release-checklist). B-06 retains broader hosting and pipeline questions. Storybook has separate [deployment instructions](../src/design-system/README.md#cloudflare-deployment). No credentials belong in source control or logs. Obtain authorization before activating paid services, deploying, or migrating real user data. For condition-aware planning and fitness information see [product safety considerations](product-ideas.md#preferences-constraints-and-eligibility).
 
 ## Cloudflare architecture and research
 
