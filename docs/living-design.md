@@ -58,7 +58,8 @@ The first release lets visitors create, view and update a weekly home workout pl
 1. [x] Review, redeploy and verify [Storybook v0.2.0](https://github.com/LoriResnickDev/lift-and-live/tree/storybook-v0.2.0). The release includes Contextual Link, Keyboard Focus, the Semantic Typography heading comparison, the SessionCard and PlanHeader stories, and the “adults 40+” wording. See [DS-17 and DS-19](engineering.md#design-system-follow-up).
 2. [ ] Replace the app README screenshots with current captures of Profile and a populated Plan page using sample data.
 3. [ ] Deploy the app as a separate Cloudflare Worker at `liftandlive.loriresnick.dev` with explicit authorization. Verify HTTPS, direct routes and refresh, plan persistence, mobile layout, keyboard behavior, and live Cloudflare analytics and logging settings.
-4. [ ] After app verification, add the live app link and deployment notes to the app README, record the release results in the Decision Log, and update the portfolio links.
+4. [ ] After app verification, create an annotated Git tag on the exact deployed commit and push the tag with explicit authorization. Use a separate `app-v` prefix for app releases and confirm the version before tagging.
+5. [ ] Add the live app link and deployment notes to the app README, record the release tag and verification results in the Decision Log, and update the portfolio links.
 
 The screen-reader announcement for **Saved** is still open. Starter automated tests can begin shortly before or after the app deployment as guided learning. Start with a unit test, then add an integration test and a browser test in small follow-ups. See [E-02, E-12 and E-03](engineering.md#testing-and-quality).
 
